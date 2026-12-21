@@ -3,7 +3,7 @@ export default async function handler(req, res) {
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
     const origin = req.headers.origin || '';
-    const allowed = ['https://dert.qzz.io', 'https://dertjustwhy.ca', 'https://derts.vercel.app'];
+    const allowed = ['https://dertjustwhy.ca', 'https://derts.vercel.app'];
     if (allowed.includes(origin)) {
         res.setHeader('Access-Control-Allow-Origin', origin);
     }
