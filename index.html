@@ -4,15 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dert | dertjustwhy - Developer Portfolio</title>
+    <title>dertjustwhy | Developer Portfolio</title>
     <meta name="description"
-        content="Portfolio of Dert (dertjustwhy / dertme314). Developer and builder creating tools, sites, and scripts.">
+        content="Developer portfolio of Dert, also known as dertjustwhy and dertme314. Explore software projects, tools, websites, and experiments.">
     <meta name="keywords" content="dertjustwhy, dertme314, dert, dert developer, dert portfolio, derts sandbox">
     <link rel="canonical" href="https://dertjustwhy.ca">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Dert | dertjustwhy - Developer Portfolio">
+    <meta property="og:title" content="dertjustwhy | Developer Portfolio">
     <meta property="og:description"
-        content="Portfolio of Dert (dertjustwhy / dertme314). Developer and builder creating tools, sites, and scripts.">
+        content="Developer portfolio of Dert, also known as dertjustwhy and dertme314. Explore software projects, tools, websites, and experiments.">
     <meta property="og:image" content="https://avatars.githubusercontent.com/u/203884500?v=4">
     <meta property="og:url" content="https://dertjustwhy.ca">
     <link rel="icon" type="image/png" href="https://avatars.githubusercontent.com/u/203884500?v=4">
@@ -1515,6 +1515,24 @@
             font-family: var(--mono);
         }
 
+        .footer-project-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 10px;
+        }
+
+        .footer-project-links a {
+            color: var(--text-muted);
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .footer-project-links a:hover {
+            color: var(--primary);
+        }
+
         @media (max-width: 900px) {
             .hero-page .page-inner {
                 grid-template-columns: 1fr;
@@ -1964,6 +1982,10 @@
     </div> <!-- End .layout -->
 
     <footer class="global-footer">
+        <p class="footer-project-links">
+            <a href="https://watch.dertjustwhy.ca">Watch - Streaming App</a>
+            <a href="https://browser.dertjustwhy.ca">Derty Browser</a>
+        </p>
         <p>&copy; 2027 dertjustwhy.ca</p>
     </footer>
 
