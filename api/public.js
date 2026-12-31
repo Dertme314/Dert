@@ -50,16 +50,20 @@ async function handlePinned(req, res) {
 }
 
 async function handleVisits(req, res) {
-    const response = await fetch("https://api.counterapi.dev/v1/derts.vercel.app/visits/up");
+    const response = await fetch("https://abacus.jasoncameron.dev/hit/dertjustwhy.ca/visits");
 
     if (!response.ok) {
-        const errorText = await response.text();
-        return res.status(response.status).json({ error: errorText });
+        const errorText = await response.text().catch(() => "");
+        return res.status(502).json({ error: `Counter API returned ${response.status}`, details: errorText });
     }
 
     const data = await response.json();
+    if (typeof data.value !== "number") {
+        return res.status(502).json({ error: "Unexpected counter response" });
+    }
+
     res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate");
-    return res.status(200).json(data);
+    return res.status(200).json({ count: data.value });
 }
 
 export default async function handler(req, res) {

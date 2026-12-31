@@ -2130,16 +2130,19 @@
             });
 
         fetch("/api/public?action=visits")
-            .then(function (res) { return res.json(); })
+            .then(function (res) {
+                if (!res.ok) throw new Error("visits " + res.status);
+                return res.json();
+            })
             .then(function (data) {
                 var countEl = document.getElementById("visit-count");
-                if (countEl && data.count) {
-                    countEl.textContent = data.count;
-                }
+                if (!countEl) return;
+                if (typeof data.count !== "number") throw new Error("bad visits payload");
+                countEl.textContent = data.count.toLocaleString("en-US");
             })
             .catch(function () {
                 var countEl = document.getElementById("visit-count");
-                if (countEl) countEl.textContent = "err";
+                if (countEl) countEl.textContent = "\u2014";
             });
     </script>
     <audio id="bg-audio" loop>
