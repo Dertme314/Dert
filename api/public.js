@@ -50,7 +50,7 @@ async function handlePinned(req, res) {
 }
 
 async function handleVisits(req, res) {
-    const response = await fetch("https://abacus.jasoncameron.dev/hit/dertjustwhy.ca/visits");
+    const response = await fetch("https://abacus.jasoncameron.dev/hit/dertjustwhy.ca/visits-since-2026-12-30");
 
     if (!response.ok) {
         const errorText = await response.text().catch(() => "");
