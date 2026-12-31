@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#010204">
     <title>dertjustwhy | Developer Portfolio</title>
     <meta name="description"
         content="Developer portfolio of Dert, also known as dertjustwhy and dertme314. Explore software projects, tools, websites, and experiments.">
@@ -33,12 +34,20 @@
         "description": "Developer and builder known as dertjustwhy and dertme314. Creates tools, sites, and scripts."
     }
     </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Jost:wght@300;400;500;600&family=Righteous&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+        }
+    }
+    </script>
 
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -751,13 +760,6 @@
             text-decoration: none;
         }
 
-        canvas#particles {
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-        }
-
         body.admin-mode .contact-card,
         body.admin-mode footer.global-footer,
         body.admin-mode footer {
@@ -1114,12 +1116,6 @@
             align-items: center;
             justify-content: center;
             position: relative;
-        }
-
-        #planet-canvas {
-            width: 100%;
-            max-width: 420px;
-            aspect-ratio: 1;
         }
 
         .page-title {
@@ -1659,8 +1655,9 @@
     </style>
 </head>
 
-<body>
-    <canvas id="particles"></canvas>
+<body class="tab-home">
+    <canvas id="space-scene" aria-hidden="true"></canvas>
+    <div class="scene-shade" aria-hidden="true"></div>
 
     <nav>
         <button class="nav-tab active" data-tab="home">Home</button>
@@ -1683,46 +1680,57 @@
     <div class="layout">
 
         <div class="tab-page active visible hero-page" id="page-home">
-            <div class="page-inner">
+            <div class="hero-inner">
                 <div class="hero-left">
-                    <div class="status-badge">
-                        <span class="status-dot"></span>
-                        doing stuff...
-                    </div>
+                    <p class="hero-overline">Dertjustwhy</p>
                     <h1 class="hero-name"><span>Dert</span></h1>
-                    <p class="hero-desc">
+                    <p class="hero-tagline"><span>Builder</span><small>of</small><span>things</span></p>
+                    <p class="hero-bio">
                         Developer and builder, also known as dertjustwhy and dertme314. I turn random ideas into working
-                        projects, break things on accident, and
-                        sometimes fix them.
+                        projects, break things on accident, and sometimes fix them.
                     </p>
-                    <div class="hero-cta">
-                        <button class="btn btn-primary" data-tab="projects">
-                            <i class="fas fa-terminal"></i> Projects
-                        </button>
-                        <a href="https://guns.lol/dertme314" target="_blank" rel="noopener noreferrer" class="btn">
-                            <i class="fas fa-link"></i> Bio Link
+
+                    <div class="hero-rule" aria-hidden="true"></div>
+
+                    <div class="hero-menu" role="navigation" aria-label="Main menu">
+                        <button type="button" class="menu-link is-featured" data-tab="projects">View Projects</button>
+                        <button type="button" class="menu-link" data-tab="about">About Me</button>
+                        <button type="button" class="menu-link" data-tab="contact">Contact</button>
+                        <button type="button" class="menu-link" data-tab="tracker">Roblox Logbook</button>
+                        <a class="menu-link" href="https://guns.lol/dertme314" target="_blank" rel="noopener noreferrer">
+                            <span>Bio Link<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
                         </a>
                     </div>
 
-                    <div id="discord-wrap" class="discord-wrap">
-                        <a href="https://discord.com/users/1344707139800928368" target="_blank" class="discord-card"
-                            id="discord-card">
-                            <div class="dc-avatar">
-                                <img src="https://avatars.githubusercontent.com/u/203884500?v=4" id="dc-avatar-img"
-                                    alt="Discord Avatar">
-                                <div class="dc-status" id="dc-status-dot"></div>
-                            </div>
-                            <div class="dc-info">
-                                <div class="dc-name">
-                                    <span id="dc-username">Loading...</span>
+                    <div class="hero-rule" aria-hidden="true"></div>
+
+                    <div class="hero-footer">
+                        <div id="discord-wrap" class="discord-wrap">
+                            <a href="https://discord.com/users/1344707139800928368" target="_blank" rel="noopener noreferrer"
+                                class="discord-card" id="discord-card" aria-label="Discord profile">
+                                <div class="dc-avatar">
+                                    <img src="https://avatars.githubusercontent.com/u/203884500?v=4" id="dc-avatar-img"
+                                        alt="Discord Avatar">
+                                    <div class="dc-status" id="dc-status-dot"></div>
                                 </div>
-                                <div class="dc-activity" id="dc-activity-text">Loading status...</div>
-                            </div>
-                        </a>
+                                <div class="dc-info">
+                                    <div class="dc-name">
+                                        <span id="dc-username">Loading...</span>
+                                    </div>
+                                    <div class="dc-activity" id="dc-activity-text">Listening for a signal...</div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="hero-socials">
+                            <a href="https://github.com/dertme314" target="_blank" rel="noopener noreferrer"
+                                aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                            <a href="https://discord.com/users/1344707139800928368" target="_blank" rel="noopener noreferrer"
+                                aria-label="Discord"><i class="fab fa-discord" aria-hidden="true"></i></a>
+                            <a href="https://guns.lol/dertme314" target="_blank" rel="noopener noreferrer"
+                                aria-label="Bio Link"><i class="fas fa-link" aria-hidden="true"></i></a>
+                        </div>
+                        <span class="hero-version">v3.0</span>
                     </div>
-                </div>
-                <div class="hero-right">
-                    <canvas id="planet-canvas"></canvas>
                 </div>
             </div>
         </div>
@@ -1774,11 +1782,11 @@
                         <div class="skill-chip"><i class="fab fa-node" style="color: #68a063;"></i> Node.js</div>
                         <div class="skill-chip"><i class="fas fa-desktop" style="color: #9feaf9;"></i> Electron</div>
                         <div class="skill-chip"><i class="fas fa-server" style="color: #a56eff;"></i> API Dev</div>
-                        <div class="skill-chip"><i class="fas fa-microchip" style="color: #659ad2;"></i> C++(learning)
+                        <div class="skill-chip"><i class="fas fa-microchip" style="color: #659ad2;"></i> C++ (learning)
                         </div>
-                        <div class="skill-chip"><i class="fas fa-hashtag" style="color: #9b4dca;"></i> C#(learning)
+                        <div class="skill-chip"><i class="fas fa-hashtag" style="color: #9b4dca;"></i> C# (learning)
                         </div>
-                        <div class="skill-chip"><i class="fas fa-moon" style="color: #5555aa;"></i> Lua(learning)</div>
+                        <div class="skill-chip"><i class="fas fa-moon" style="color: #5555aa;"></i> Lua (learning)</div>
                     </div>
                 </div>
             </div>
@@ -1969,10 +1977,6 @@
                             </div>
                         </div>
 
-                        <div class="sup-list-container">
-                            <div class="sup-list-title">My Files</div>
-                            <div id="sec-file-list"></div>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -2010,6 +2014,12 @@
             document.querySelectorAll(".nav-tab").forEach(function (t) {
                 t.classList.toggle("active", t.getAttribute("data-tab") === tabId);
             });
+
+            document.body.classList.remove("tab-home", "tab-about", "tab-projects", "tab-contact", "tab-tracker", "tab-admin");
+            document.body.classList.add("tab-" + tabId);
+            if (window.__owSpace && typeof window.__owSpace.onTab === "function") {
+                window.__owSpace.onTab(tabId);
+            }
 
             document.querySelectorAll(".tab-page").forEach(function (p) {
                 var isTarget = p.id === "page-" + tabId;
@@ -2119,59 +2129,6 @@
                 renderProjects(FALLBACK_REPOS);
             });
 
-        (function () {
-            var canvas = document.getElementById("particles");
-            if (!canvas) return;
-            var ctx = canvas.getContext("2d");
-            var dots = [];
-            var w, h;
-
-            function resize() {
-                w = canvas.width = window.innerWidth;
-                h = canvas.height = window.innerHeight;
-                init();
-            }
-
-            function init() {
-                dots = [];
-                var count = Math.min(Math.floor(w / 25), 45);
-                for (var i = 0; i < count; i++) {
-                    dots.push({
-                        x: Math.random() * w,
-                        y: Math.random() * h,
-                        vx: (Math.random() - 0.5) * 0.2,
-                        vy: (Math.random() - 0.5) * 0.2,
-                        r: Math.random() * 1.5 + 0.3,
-                        o: Math.random() * 0.35 + 0.1
-                    });
-                }
-            }
-
-            function draw() {
-                ctx.clearRect(0, 0, w, h);
-                for (var i = 0; i < dots.length; i++) {
-                    var d = dots[i];
-                    d.x += d.vx;
-                    d.y += d.vy;
-                    if (d.x < 0) d.x = w;
-                    if (d.x > w) d.x = 0;
-                    if (d.y < 0) d.y = h;
-                    if (d.y > h) d.y = 0;
-
-                    ctx.beginPath();
-                    ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-                    ctx.fillStyle = "rgba(75, 163, 255, " + d.o + ")";
-                    ctx.fill();
-                }
-                requestAnimationFrame(draw);
-            }
-
-            window.addEventListener("resize", resize);
-            resize();
-            draw();
-        })();
-
-
         fetch("/api/public?action=visits")
             .then(function (res) { return res.json(); })
             .then(function (data) {
@@ -2184,220 +2141,6 @@
                 var countEl = document.getElementById("visit-count");
                 if (countEl) countEl.textContent = "err";
             });
-        (function initPlanet() {
-            var canvas = document.getElementById('planet-canvas');
-            if (!canvas || typeof THREE === 'undefined') return;
-
-            var scene = new THREE.Scene();
-            var camera = new THREE.PerspectiveCamera(40, 1, 0.1, 1000);
-            camera.position.z = 10;
-
-            var renderer = new THREE.WebGLRenderer({
-                canvas: canvas,
-                alpha: true,
-                antialias: true
-            });
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-            var controls = new THREE.OrbitControls(camera, renderer.domElement);
-            controls.enableDamping = true;
-            controls.dampingFactor = 0.05;
-            controls.enableZoom = true;
-            controls.minDistance = 3.5;
-            controls.maxDistance = 14;
-            controls.enablePan = false;
-
-            function resizePlanet() {
-                var w = canvas.clientWidth || 420;
-                var h = canvas.clientHeight || 420;
-                renderer.setSize(w, h, false);
-                camera.aspect = w / h;
-                camera.updateProjectionMatrix();
-            }
-            window.addEventListener('resize', resizePlanet);
-            setTimeout(resizePlanet, 100);
-
-            var planetGroup = new THREE.Group();
-            scene.add(planetGroup);
-
-            var planetRadius = 1.8;
-            var geometry = new THREE.IcosahedronGeometry(planetRadius, 4);
-            var pos = geometry.attributes.position;
-            var colors = [];
-            var vec3 = new THREE.Vector3();
-
-            var waterColor = new THREE.Color(0x1e88e5);
-            var grassColor = new THREE.Color(0x3a7d44);
-            var rockColor = new THREE.Color(0x6b705c);
-
-            function noise(x, y, z) {
-                var s = x * 12.3 + y * 45.6 + z * 78.9;
-                return Math.sin(s) * Math.cos(s * 0.5);
-            }
-
-            for (var i = 0; i < pos.count; i++) {
-                vec3.fromBufferAttribute(pos, i);
-                vec3.normalize();
-
-                var n = noise(vec3.x * 2, vec3.y * 2, vec3.z * 2) + noise(vec3.x * 4, vec3.y * 4, vec3.z * 4) * 0.5;
-                var height = n * 0.15;
-
-                var color = new THREE.Color();
-                if (height < 0.02) {
-                    height = 0;
-                    color.copy(waterColor);
-                } else if (height < 0.12) {
-                    color.copy(grassColor);
-                } else {
-                    color.copy(rockColor);
-                }
-
-                colors.push(color.r, color.g, color.b);
-                vec3.multiplyScalar(planetRadius + height);
-                pos.setXYZ(i, vec3.x, vec3.y, vec3.z);
-            }
-            geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-            geometry.computeVertexNormals();
-
-            var planetMaterial = new THREE.MeshStandardMaterial({
-                vertexColors: true,
-                roughness: 0.9,
-                metalness: 0.0,
-                flatShading: true
-            });
-            var planet = new THREE.Mesh(geometry, planetMaterial);
-            planetGroup.add(planet);
-
-            var treeMaterial = new THREE.MeshStandardMaterial({ color: 0x1e5128, flatShading: true });
-            var trunkMaterial = new THREE.MeshStandardMaterial({ color: 0x5c4033, flatShading: true });
-
-            for (var i = 0; i < pos.count; i += 15) {
-                vec3.fromBufferAttribute(pos, i);
-                var mag = vec3.length();
-                if (mag > planetRadius + 0.05 && Math.random() > 0.4) {
-                    var treeGroup = new THREE.Group();
-
-                    var trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.02, 0.1, 5), trunkMaterial);
-                    trunk.position.y = 0.05;
-                    treeGroup.add(trunk);
-
-                    var leaves = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.25, 5), treeMaterial);
-                    leaves.position.y = 0.2;
-                    treeGroup.add(leaves);
-
-                    var leaves2 = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.2, 5), treeMaterial);
-                    leaves2.position.y = 0.3;
-                    treeGroup.add(leaves2);
-
-                    vec3.normalize();
-                    treeGroup.position.copy(vec3).multiplyScalar(mag - 0.02);
-
-                    var axis = new THREE.Vector3(0, 1, 0);
-                    treeGroup.quaternion.setFromUnitVectors(axis, vec3);
-                    treeGroup.rotateOnAxis(new THREE.Vector3(0, 1, 0), Math.random() * Math.PI * 2);
-
-                    planetGroup.add(treeGroup);
-                }
-            }
-
-            var campGroup = new THREE.Group();
-
-            var wood = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.12, 5), trunkMaterial);
-            wood.rotation.x = Math.PI / 2;
-            wood.rotation.z = Math.PI / 4;
-            wood.position.y = 0.015;
-            campGroup.add(wood);
-
-            var wood2 = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.12, 5), trunkMaterial);
-            wood2.rotation.x = Math.PI / 2;
-            wood2.rotation.z = -Math.PI / 4;
-            wood2.position.y = 0.015;
-            campGroup.add(wood2);
-
-            var fireLight = new THREE.PointLight(0xff5500, 2.5, 3);
-            fireLight.position.y = 0.1;
-            campGroup.add(fireLight);
-
-            var fireMat = new THREE.MeshBasicMaterial({ color: 0xffaa00, transparent: true, opacity: 0.9 });
-            var fire = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.1, 4), fireMat);
-            fire.position.y = 0.06;
-            campGroup.add(fire);
-
-            vec3.fromBufferAttribute(pos, 200);
-            var campMag = vec3.length();
-            vec3.normalize();
-            campGroup.position.copy(vec3).multiplyScalar(campMag);
-            campGroup.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), vec3);
-            planetGroup.add(campGroup);
-
-            var moonGroup = new THREE.Group();
-            var moonMaterial = new THREE.MeshStandardMaterial({ color: 0xaaaaaa, roughness: 1.0, flatShading: true });
-            var moon = new THREE.Mesh(new THREE.IcosahedronGeometry(0.3, 2), moonMaterial);
-
-            var mPos = moon.geometry.attributes.position;
-            var mv = new THREE.Vector3();
-            for (var i = 0; i < mPos.count; i++) {
-                mv.fromBufferAttribute(mPos, i);
-                mv.normalize();
-                var mn = noise(mv.x * 3, mv.y * 3, mv.z * 3);
-                mv.multiplyScalar(0.3 + mn * 0.02);
-                mPos.setXYZ(i, mv.x, mv.y, mv.z);
-            }
-            moon.geometry.computeVertexNormals();
-
-            moon.position.set(3.2, 0.8, 0);
-            moonGroup.add(moon);
-
-            var pathGeo = new THREE.TorusGeometry(3.3, 0.005, 3, 64);
-            var pathMat = new THREE.MeshBasicMaterial({ color: 0x888888, transparent: true, opacity: 0.15 });
-            var path = new THREE.Mesh(pathGeo, pathMat);
-            path.rotation.x = Math.PI / 2 - 0.2;
-            moonGroup.add(path);
-
-            scene.add(moonGroup);
-
-
-            var ambientLight = new THREE.AmbientLight(0x222233, 1.2);
-            scene.add(ambientLight);
-
-            var sunLight = new THREE.DirectionalLight(0xfff5e6, 1.5);
-            sunLight.position.set(-8, 4, 5);
-            scene.add(sunLight);
-
-            var fillLight = new THREE.DirectionalLight(0x4fc3f7, 0.7);
-            fillLight.position.set(5, -3, -5);
-            scene.add(fillLight);
-
-            var clock = new THREE.Clock();
-            var time = 0;
-            var autoRotate = true;
-
-            controls.addEventListener('start', function () { autoRotate = false; });
-
-            function animate() {
-                requestAnimationFrame(animate);
-                controls.update();
-
-                var homePage = document.getElementById('page-home');
-                if (homePage && homePage.classList.contains('active')) {
-                    var delta = clock.getDelta();
-                    time += delta;
-
-                    if (autoRotate) {
-                        planetGroup.rotation.y += 0.06 * delta;
-                    }
-
-                    moonGroup.rotation.y -= 0.15 * delta;
-                    moon.rotation.y += 0.4 * delta;
-
-                    fireLight.intensity = 2 + Math.random() * 0.8;
-                    fire.scale.set(1 + Math.random() * 0.2, 1 + Math.random() * 0.3, 1 + Math.random() * 0.2);
-
-                    renderer.render(scene, camera);
-                }
-            }
-            animate();
-        })();
     </script>
     <audio id="bg-audio" loop>
         <source src="Song.mp3" type="audio/mpeg">
@@ -3312,15 +3055,15 @@
         // ═══ COLOR PALETTE ═══
         const C = {
             '_': null,
-            'O': '#2e1065',  // outline
-            'b': '#8b5cf6',  // body purple
-            'l': '#a78bfa',  // belly light
-            'd': '#6d28d9',  // dark accent
-            'e': '#4ba3ff',  // eyes (site accent)
-            'w': '#e0e7ff',  // eye shine
-            'p': '#f472b6',  // pink (ears, nose)
-            't': '#7c3aed',  // tail
-            'n': '#1e1b4b',  // dark nose
+            'O': '#2a1308',  // outline
+            'b': '#e07a32',  // body ember
+            'l': '#f7c58f',  // belly light
+            'd': '#a8511c',  // dark accent
+            'e': '#4fd1c5',  // eyes (teal accent)
+            'w': '#fff1dc',  // eye shine
+            'p': '#ff9d7a',  // pink (ears, nose)
+            't': '#b55a20',  // tail
+            'n': '#2a1308',  // dark nose
         };
 
         // ═══ SPRITE FRAMES (16x16, cat faces RIGHT) ═══
@@ -3740,8 +3483,58 @@
             }
         }
 
+        function hudRects() {
+            const rects = [];
+            ['#audio-widget', '.visitor-counter'].forEach(sel => {
+                const el = document.querySelector(sel);
+                if (!el) return;
+                const cs = getComputedStyle(el);
+                if (cs.display === 'none' || cs.visibility === 'hidden') return;
+                const r = el.getBoundingClientRect();
+                if (r.width > 0 && r.height > 0) rects.push({ left: r.left, right: r.right });
+            });
+            return rects;
+        }
+
+        function floorSegments() {
+            const vw = window.innerWidth;
+            let segs = [{ min: 10, max: Math.max(10, vw - PET_W - 10) }];
+            hudRects().forEach(r => {
+                const left = r.left - 10;
+                const right = r.right + 10;
+                const next = [];
+                segs.forEach(s => {
+                    const maxLeft = left - PET_W;
+                    if (maxLeft >= s.min) next.push({ min: s.min, max: Math.min(s.max, maxLeft) });
+                    if (right <= s.max) next.push({ min: Math.max(s.min, right), max: s.max });
+                });
+                segs = next;
+            });
+            return segs;
+        }
+
+        function pushOutOfHud(x) {
+            const vw = window.innerWidth;
+            hudRects().forEach(r => {
+                if (x + PET_W - 8 > r.left - 4 && x + 8 < r.right + 4) {
+                    const leftPos = r.left - PET_W - 4;
+                    const rightPos = r.right + 4;
+                    const leftOk = leftPos >= 0;
+                    const rightOk = rightPos <= vw - PET_W;
+                    if (leftOk && rightOk) {
+                        x = (x + PET_W / 2 < (r.left + r.right) / 2) ? leftPos : rightPos;
+                    } else if (leftOk) {
+                        x = leftPos;
+                    } else if (rightOk) {
+                        x = rightPos;
+                    }
+                }
+            });
+            return Math.max(0, Math.min(vw - PET_W, x));
+        }
+
         function pickWalkTarget() {
-            if (pet.currentPlatform) {
+            if (pet.currentPlatform && pet.currentPlatform.label !== 'floor') {
                 const p = pet.currentPlatform;
                 const minX = p.x + 10;
                 const maxX = p.x + p.width - PET_W - 10;
@@ -3751,7 +3544,22 @@
                     pet.targetX = p.x;
                 }
             } else {
-                pet.targetX = rr(60, window.innerWidth - PET_W - 60);
+                const segs = floorSegments();
+                let seg = segs.find(s => pet.x >= s.min - 20 && pet.x <= s.max + 20);
+                if (!seg && segs.length) {
+                    let bestDist = Infinity;
+                    segs.forEach(s => {
+                        const d = pet.x < s.min ? s.min - pet.x : (pet.x > s.max ? pet.x - s.max : 0);
+                        if (d < bestDist) { bestDist = d; seg = s; }
+                    });
+                }
+                if (seg) {
+                    const lo = Math.ceil(seg.min);
+                    const hi = Math.floor(seg.max);
+                    pet.targetX = hi > lo ? rr(lo, hi) : lo;
+                } else {
+                    pet.targetX = rr(60, Math.max(60, window.innerWidth - PET_W - 60));
+                }
             }
         }
 
@@ -3982,6 +3790,9 @@
 
             // ── APPLY POSITION & DIRECTION ──
             pet.x = Math.max(0, Math.min(window.innerWidth - PET_W, pet.x));
+            if (!pet.airborne && pet.currentPlatform && pet.currentPlatform.label === 'floor') {
+                pet.x = pushOutOfHud(pet.x);
+            }
             petEl.style.left = pet.x + 'px';
             petEl.style.top = pet.y + 'px';
             petEl.style.bottom = 'auto';
@@ -4087,6 +3898,2861 @@
 
     })();
     </script>
+
+    <!-- Outer Wilds inspired scene: procedural planetoid, campfire and starfield -->
+    <script type="module">
+        import * as THREE from 'three';
+        import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+        import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+        import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+        import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+        import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+        import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+        (function initSpaceScene() {
+            'use strict';
+
+            const canvas = document.getElementById('space-scene');
+            const body = document.body;
+            if (!canvas) return;
+
+            // ---------------------------------------------------------------
+            // Deterministic helpers
+            // ---------------------------------------------------------------
+            function mulberry32(a) {
+                return function () {
+                    a |= 0; a = (a + 0x6D2B79F5) | 0;
+                    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+                    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+                    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+                };
+            }
+            const clamp = THREE.MathUtils.clamp;
+            const lerp = THREE.MathUtils.lerp;
+            const smoothstep = THREE.MathUtils.smoothstep;
+            const TAU = Math.PI * 2;
+
+            function hash3(ix, iy, iz) {
+                let h = Math.imul(ix, 374761393) + Math.imul(iy, 668265263) + Math.imul(iz, 1274126177);
+                h = Math.imul(h ^ (h >>> 13), 1274126177);
+                h ^= h >>> 16;
+                return (h >>> 0) / 4294967295;
+            }
+            function hash2i(x, y, seed) {
+                let h = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(seed, 1442695041);
+                h = Math.imul(h ^ (h >>> 13), 1274126177);
+                h ^= h >>> 16;
+                return (h >>> 0) / 4294967295;
+            }
+            function smooth(t) { return t * t * (3 - 2 * t); }
+
+            function noise3(x, y, z) {
+                const ix = Math.floor(x), iy = Math.floor(y), iz = Math.floor(z);
+                const fx = smooth(x - ix), fy = smooth(y - iy), fz = smooth(z - iz);
+                const n000 = hash3(ix, iy, iz), n100 = hash3(ix + 1, iy, iz);
+                const n010 = hash3(ix, iy + 1, iz), n110 = hash3(ix + 1, iy + 1, iz);
+                const n001 = hash3(ix, iy, iz + 1), n101 = hash3(ix + 1, iy, iz + 1);
+                const n011 = hash3(ix, iy + 1, iz + 1), n111 = hash3(ix + 1, iy + 1, iz + 1);
+                const a = n000 + (n100 - n000) * fx;
+                const b = n010 + (n110 - n010) * fx;
+                const c = n001 + (n101 - n001) * fx;
+                const d = n011 + (n111 - n011) * fx;
+                const e = a + (b - a) * fy;
+                const f = c + (d - c) * fy;
+                return e + (f - e) * fz;
+            }
+            function fbm3(x, y, z, octaves) {
+                let amp = 0.5, freq = 1, sum = 0, norm = 0;
+                for (let o = 0; o < octaves; o++) {
+                    sum += amp * (noise3(x * freq, y * freq, z * freq) * 2 - 1);
+                    norm += amp;
+                    amp *= 0.5;
+                    freq *= 2.03;
+                }
+                return sum / norm;
+            }
+            function ridged3(x, y, z, octaves) {
+                let amp = 0.5, freq = 1, sum = 0, norm = 0;
+                for (let o = 0; o < octaves; o++) {
+                    const n = 1 - Math.abs(noise3(x * freq, y * freq, z * freq) * 2 - 1);
+                    sum += amp * n * n;
+                    norm += amp;
+                    amp *= 0.5;
+                    freq *= 2.11;
+                }
+                return sum / norm;
+            }
+
+            // ---------------------------------------------------------------
+            // Renderer, scene, camera
+            // ---------------------------------------------------------------
+            const reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
+            let renderer;
+            try {
+                renderer = new THREE.WebGLRenderer({
+                    canvas: canvas,
+                    antialias: false,
+                    alpha: false,
+                    stencil: false,
+                    depth: true,
+                    powerPreference: 'high-performance'
+                });
+            } catch (err) {
+                body.classList.add('scene-fallback');
+                console.warn('[scene] WebGL unavailable, using CSS backdrop.', err);
+                return;
+            }
+
+            const isSmall = coarsePointer || Math.min(window.innerWidth, window.innerHeight) < 640 ||
+                (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+            const FOV = 32;
+            const PLANET_R = 5.2;
+            const TAN_HALF_FOV = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
+
+            renderer.setClearColor(0x010204, 1);
+            renderer.outputColorSpace = THREE.SRGBColorSpace;
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.08;
+            renderer.shadowMap.enabled = true;
+            // r188 folded PCFSoftShadowMap into PCFShadowMap, so use the modern
+            // enum and widen the PCF filter radius for soft fire shadows.
+            renderer.shadowMap.type = THREE.PCFShadowMap;
+
+            const scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x010204);
+
+            const camera = new THREE.PerspectiveCamera(FOV, window.innerWidth / window.innerHeight, 0.1, 400);
+            const rig = new THREE.Group();
+            rig.add(camera);
+            scene.add(rig);
+
+            const planetRoot = new THREE.Group();
+            scene.add(planetRoot);
+
+            const ANCHOR = new THREE.Vector3(0, 0, 0);
+
+            // Responsive framing: planet centre is expressed in NDC and its apparent
+            // radius as a fraction of the vertical half-viewport.
+            function getFraming(w, h) {
+                const aspect = w / h;
+                let rY, cx, cy;
+                if (aspect >= 1.6) { rY = 1.12; cx = 0.64; cy = -0.9; }
+                else if (aspect >= 1.2) { rY = 1.1; cx = 0.57; cy = -0.9; }
+                else if (aspect >= 0.8) { rY = 1.0; cx = 0.47; cy = -0.98; }
+                else if (aspect >= 0.6) { rY = 0.9; cx = 0.15; cy = -1.0; }
+                else { rY = 0.74; cx = -0.12; cy = -1.06; }
+                const depth = PLANET_R / (rY * TAN_HALF_FOV);
+                const halfH = depth * TAN_HALF_FOV;
+                const halfW = halfH * aspect;
+                return {
+                    x: cx * halfW, y: cy * halfH, z: -depth,
+                    aspect: aspect, halfH: halfH, halfW: halfW
+                };
+            }
+
+            const initialFrame = getFraming(window.innerWidth, window.innerHeight);
+            const basePlanetPos = new THREE.Vector3(initialFrame.x, initialFrame.y, initialFrame.z);
+            planetRoot.position.copy(basePlanetPos);
+
+            // Tangent frame at the disk centre, used to place everything on the
+            // camera-facing hemisphere by disk coordinates (sx, sy).
+            const VIEW = basePlanetPos.clone().negate().normalize();
+            const RIGHT = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), VIEW).normalize();
+            const UP = new THREE.Vector3().crossVectors(VIEW, RIGHT).normalize();
+            const WORLD_UP = new THREE.Vector3(0, 1, 0);
+
+            function diskDir(sx, sy) {
+                const n = Math.sqrt(Math.max(0.006, 1 - sx * sx - sy * sy));
+                return new THREE.Vector3()
+                    .addScaledVector(RIGHT, sx)
+                    .addScaledVector(UP, sy)
+                    .addScaledVector(VIEW, n)
+                    .normalize();
+            }
+
+            // ---------------------------------------------------------------
+            // Procedural textures
+            // ---------------------------------------------------------------
+            function makeSoftCircleTexture(size) {
+                const c = document.createElement('canvas');
+                c.width = c.height = size;
+                const ctx = c.getContext('2d');
+                const g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+                g.addColorStop(0, 'rgba(255,255,255,1)');
+                g.addColorStop(0.16, 'rgba(255,255,255,0.92)');
+                g.addColorStop(0.36, 'rgba(255,255,255,0.34)');
+                g.addColorStop(0.66, 'rgba(255,255,255,0.06)');
+                g.addColorStop(1, 'rgba(255,255,255,0)');
+                ctx.fillStyle = g;
+                ctx.fillRect(0, 0, size, size);
+                return c;
+            }
+
+            function makeFlameTexture() {
+                const w = 128, h = 192;
+                const c = document.createElement('canvas');
+                c.width = w; c.height = h;
+                const ctx = c.getContext('2d');
+                ctx.clearRect(0, 0, w, h);
+                ctx.globalCompositeOperation = 'lighter';
+
+                function blob(cx, cy, rx, ry, stops) {
+                    ctx.save();
+                    ctx.translate(cx, cy);
+                    ctx.scale(rx, ry);
+                    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+                    stops.forEach(function (s) { g.addColorStop(s[0], s[1]); });
+                    ctx.fillStyle = g;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, 1, 0, TAU);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                // Outer orange body, elongated upward like a teardrop flame.
+                blob(w * 0.5, h * 0.7, w * 0.36, h * 0.36, [
+                    [0, 'rgba(255,150,48,0.85)'],
+                    [0.42, 'rgba(255,105,20,0.55)'],
+                    [0.78, 'rgba(190,50,6,0.18)'],
+                    [1, 'rgba(120,20,0,0)']
+                ]);
+                blob(w * 0.48, h * 0.46, w * 0.23, h * 0.4, [
+                    [0, 'rgba(255,176,70,0.75)'],
+                    [0.5, 'rgba(255,100,18,0.4)'],
+                    [1, 'rgba(140,30,0,0)']
+                ]);
+                // Hot core near the base.
+                blob(w * 0.5, h * 0.77, w * 0.2, h * 0.2, [
+                    [0, 'rgba(255,246,214,0.98)'],
+                    [0.35, 'rgba(255,214,128,0.8)'],
+                    [0.72, 'rgba(255,150,50,0.32)'],
+                    [1, 'rgba(255,100,20,0)']
+                ]);
+                const tex = new THREE.CanvasTexture(c);
+                tex.colorSpace = THREE.SRGBColorSpace;
+                return tex;
+            }
+
+            function makeSmokeTexture() {
+                const size = 128;
+                const c = document.createElement('canvas');
+                c.width = c.height = size;
+                const ctx = c.getContext('2d');
+                const rng = mulberry32(909);
+                ctx.clearRect(0, 0, size, size);
+                // Several overlapping soft puffs so the smoke edge stays irregular.
+                for (let i = 0; i < 9; i++) {
+                    const ang = rng() * TAU;
+                    const rad = rng() * size * 0.16;
+                    const cx = size / 2 + Math.cos(ang) * rad;
+                    const cy = size / 2 + Math.sin(ang) * rad;
+                    const r = size * (0.2 + rng() * 0.16);
+                    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+                    g.addColorStop(0, 'rgba(255,255,255,0.22)');
+                    g.addColorStop(0.55, 'rgba(255,255,255,0.1)');
+                    g.addColorStop(1, 'rgba(255,255,255,0)');
+                    ctx.fillStyle = g;
+                    ctx.fillRect(0, 0, size, size);
+                }
+                // Soft circular mask so puffs never clip against the sprite edge.
+                ctx.globalCompositeOperation = 'destination-in';
+                const mask = ctx.createRadialGradient(size / 2, size / 2, size * 0.08, size / 2, size / 2, size * 0.5);
+                mask.addColorStop(0, 'rgba(255,255,255,1)');
+                mask.addColorStop(0.62, 'rgba(255,255,255,0.72)');
+                mask.addColorStop(1, 'rgba(255,255,255,0)');
+                ctx.fillStyle = mask;
+                ctx.fillRect(0, 0, size, size);
+                ctx.globalCompositeOperation = 'source-over';
+                const tex = new THREE.CanvasTexture(c);
+                return tex;
+            }
+
+            function periodicValue(x, y, period, seed) {
+                const fx = x * period, fy = y * period;
+                const ix = Math.floor(fx), iy = Math.floor(fy);
+                const tx = smooth(fx - ix), ty = smooth(fy - iy);
+                const x0 = ((ix % period) + period) % period, x1 = (x0 + 1) % period;
+                const y0 = ((iy % period) + period) % period, y1 = (y0 + 1) % period;
+                const a = hash2i(x0, y0, seed), b = hash2i(x1, y0, seed);
+                const c = hash2i(x0, y1, seed), d = hash2i(x1, y1, seed);
+                const top = a + (b - a) * tx;
+                const bot = c + (d - c) * tx;
+                return top + (bot - top) * ty;
+            }
+
+            function makeRockTextures(size) {
+                const albedoCanvas = document.createElement('canvas');
+                const bumpCanvas = document.createElement('canvas');
+                albedoCanvas.width = albedoCanvas.height = size;
+                bumpCanvas.width = bumpCanvas.height = size;
+                const aCtx = albedoCanvas.getContext('2d');
+                const bCtx = bumpCanvas.getContext('2d');
+                const aImg = aCtx.createImageData(size, size);
+                const bImg = bCtx.createImageData(size, size);
+                const aData = aImg.data, bData = bImg.data;
+
+                const dark = [22, 18, 15];
+                const mid = [94, 74, 56];
+                const light = [154, 122, 90];
+                const rust = [132, 62, 32];
+                const slate = [52, 56, 62];
+
+                for (let y = 0; y < size; y++) {
+                    const v = y / size;
+                    for (let x = 0; x < size; x++) {
+                        const u = x / size;
+                        let n = 0, amp = 0.5, per = 4, norm = 0;
+                        for (let o = 0; o < 5; o++) {
+                            n += amp * periodicValue(u, v, per, 17 + o * 13);
+                            norm += amp; amp *= 0.52; per *= 2;
+                        }
+                        n /= norm;
+                        let r = 0; amp = 0.55; per = 5; norm = 0;
+                        for (let o = 0; o < 4; o++) {
+                            const rv = 1 - Math.abs(periodicValue(u, v, per, 211 + o * 17) * 2 - 1);
+                            r += amp * rv * rv;
+                            norm += amp; amp *= 0.5; per *= 2;
+                        }
+                        r /= norm; // ridges 0..1
+                        const patchA = periodicValue(u, v, 3, 401);
+                        const patchB = periodicValue(u, v, 3, 733);
+                        const patchC = periodicValue(u, v, 7, 977);
+
+                        // Albedo: dark basalt base with dusty ridges, rust and slate patches.
+                        const t1 = smooth(clamp((n - 0.3) * 1.7, 0, 1));
+                        const t2 = smooth(clamp((r - 0.36) * 1.8, 0, 1));
+                        let cr = lerp(dark[0], mid[0], t1);
+                        let cg = lerp(dark[1], mid[1], t1);
+                        let cb = lerp(dark[2], mid[2], t1);
+                        cr = lerp(cr, light[0], t2 * 0.55);
+                        cg = lerp(cg, light[1], t2 * 0.55);
+                        cb = lerp(cb, light[2], t2 * 0.55);
+                        const rustAmt = smooth(clamp((patchA - 0.47) * 2.8, 0, 1)) * 0.66;
+                        cr = lerp(cr, rust[0], rustAmt);
+                        cg = lerp(cg, rust[1], rustAmt);
+                        cb = lerp(cb, rust[2], rustAmt);
+                        const slateAmt = smooth(clamp((patchB - 0.48) * 2.4, 0, 1)) * 0.5;
+                        cr = lerp(cr, slate[0], slateAmt);
+                        cg = lerp(cg, slate[1], slateAmt);
+                        cb = lerp(cb, slate[2], slateAmt);
+                        // Fine grain and dark fissures.
+                        const grain = 0.8 + 0.36 * periodicValue(u, v, 64, 55);
+                        const fissure = 1 - 0.55 * smooth(clamp(1 - Math.abs(patchC - 0.5) * 11, 0, 1));
+                        const shade = grain * fissure;
+
+                        const i = (y * size + x) * 4;
+                        aData[i] = clamp(Math.round(cr * shade), 0, 255);
+                        aData[i + 1] = clamp(Math.round(cg * shade), 0, 255);
+                        aData[i + 2] = clamp(Math.round(cb * shade), 0, 255);
+                        aData[i + 3] = 255;
+
+                        const bump = clamp(0.18 + 0.56 * n + 0.34 * r - 0.22 * smooth(clamp(1 - Math.abs(patchC - 0.5) * 9, 0, 1)) + 0.08 * periodicValue(u, v, 64, 71), 0, 1);
+                        const bv = Math.round(bump * 255);
+                        bData[i] = bv; bData[i + 1] = bv; bData[i + 2] = bv; bData[i + 3] = 255;
+                    }
+                }
+                aCtx.putImageData(aImg, 0, 0);
+                bCtx.putImageData(bImg, 0, 0);
+
+                const albedoTex = new THREE.CanvasTexture(albedoCanvas);
+                albedoTex.colorSpace = THREE.SRGBColorSpace;
+                albedoTex.wrapS = albedoTex.wrapT = THREE.RepeatWrapping;
+                albedoTex.repeat.set(1.8, 1.8);
+                albedoTex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+                const bumpTex = new THREE.CanvasTexture(bumpCanvas);
+                bumpTex.wrapS = bumpTex.wrapT = THREE.RepeatWrapping;
+                bumpTex.repeat.set(1.8, 1.8);
+                bumpTex.anisotropy = albedoTex.anisotropy;
+                return { albedo: albedoTex, bump: bumpTex };
+            }
+
+
+            // ---------------------------------------------------------------
+            // Starfield (additive soft-circle sprites in a single Points draw)
+            // ---------------------------------------------------------------
+            const starCount = isSmall ? 1450 : 3800;
+            const starRng = mulberry32(1337);
+            const starGeo = new THREE.BufferGeometry();
+            const starPos = new Float32Array(starCount * 3);
+            const starCol = new Float32Array(starCount * 3);
+            const starSize = new Float32Array(starCount);
+            const starPhase = new Float32Array(starCount);
+            const starTwinkle = new Float32Array(starCount);
+            const starPalette = [
+                { c: new THREE.Color('#fff2dc'), w: 0.36 }, // warm white
+                { c: new THREE.Color('#dbe8ff'), w: 0.27 }, // pale blue-white
+                { c: new THREE.Color('#ffbe7d'), w: 0.14 }, // amber
+                { c: new THREE.Color('#9cc4ff'), w: 0.13 }, // ice blue
+                { c: new THREE.Color('#ff9a6a'), w: 0.06 }, // faint ember
+                { c: new THREE.Color('#ffffff'), w: 0.04 }
+            ];
+            const paletteTotal = starPalette.reduce(function (s, p) { return s + p.w; }, 0);
+            const bandNormal = new THREE.Vector3(0.45, 0.82, 0.35).normalize();
+
+            function randomUnit(rng) {
+                const z = rng() * 2 - 1;
+                const a = rng() * TAU;
+                const r = Math.sqrt(Math.max(0, 1 - z * z));
+                return new THREE.Vector3(Math.cos(a) * r, z, Math.sin(a) * r);
+            }
+            function pickStarColor(rng) {
+                let pick = rng() * paletteTotal;
+                for (let i = 0; i < starPalette.length; i++) {
+                    pick -= starPalette[i].w;
+                    if (pick <= 0) return starPalette[i].c;
+                }
+                return starPalette[0].c;
+            }
+
+            const tmpDir = new THREE.Vector3();
+            const tmpCol = new THREE.Color();
+            for (let i = 0; i < starCount; i++) {
+                let d;
+                let inBand = false;
+                if (starRng() < 0.44) {
+                    // Milky band: rejection-sample around a tilted great circle.
+                    for (let tries = 0; tries < 28; tries++) {
+                        d = randomUnit(starRng);
+                        const b = d.dot(bandNormal);
+                        if (starRng() < Math.exp(-(b * b) / (0.17 * 0.17))) { inBand = true; break; }
+                    }
+                    if (!d) d = randomUnit(starRng);
+                } else {
+                    d = randomUnit(starRng);
+                }
+                // Keep the camera-facing hemisphere (the camera sits at the origin).
+                if (d.z > 0.35 && starRng() < 0.9) {
+                    d.z = -Math.abs(d.z) - 0.05;
+                    d.normalize();
+                }
+                const radius = 78 + starRng() * 34;
+                starPos[i * 3] = d.x * radius;
+                starPos[i * 3 + 1] = d.y * radius;
+                starPos[i * 3 + 2] = d.z * radius;
+
+                tmpCol.copy(pickStarColor(starRng));
+                const bright = starRng();
+                let size = 1.5 + Math.pow(bright, 2.7) * 4.8;
+                let brightness = 1.0 + starRng() * 0.9;
+                let twinkle = 0.35 + starRng() * 0.65;
+                if (inBand) {
+                    size *= 0.84;
+                    brightness *= 0.86;
+                    twinkle *= 0.7;
+                }
+                if (starRng() < 0.04) {
+                    size += 1.8 + starRng() * 2.6;
+                    brightness *= 1.8;
+                }
+                // Rare warm/cool accent glints.
+                starCol[i * 3] = tmpCol.r * brightness;
+                starCol[i * 3 + 1] = tmpCol.g * brightness;
+                starCol[i * 3 + 2] = tmpCol.b * brightness;
+                starSize[i] = size;
+                starPhase[i] = starRng() * TAU;
+                starTwinkle[i] = twinkle;
+            }
+            starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+            starGeo.setAttribute('aColor', new THREE.BufferAttribute(starCol, 3));
+            starGeo.setAttribute('aSize', new THREE.BufferAttribute(starSize, 1));
+            starGeo.setAttribute('aPhase', new THREE.BufferAttribute(starPhase, 1));
+            starGeo.setAttribute('aTwinkle', new THREE.BufferAttribute(starTwinkle, 1));
+
+            const softCircleTex = new THREE.CanvasTexture(makeSoftCircleTexture(64));
+            const starMat = new THREE.ShaderMaterial({
+                uniforms: {
+                    uMap: { value: softCircleTex },
+                    uTime: { value: 0 },
+                    uPixelRatio: { value: renderer.getPixelRatio() }
+                },
+                vertexShader: [
+                    'attribute vec3 aColor;',
+                    'attribute float aSize;',
+                    'attribute float aPhase;',
+                    'attribute float aTwinkle;',
+                    'uniform float uTime;',
+                    'uniform float uPixelRatio;',
+                    'varying vec3 vColor;',
+                    'varying float vAlpha;',
+                    'void main() {',
+                    '    vec4 mv = modelViewMatrix * vec4(position, 1.0);',
+                    '    gl_Position = projectionMatrix * mv;',
+                    '    float tw = 0.5 + 0.5 * sin(uTime * (0.55 + fract(aPhase * 0.37) * 1.4) + aPhase);',
+                    '    float k = mix(1.0, 0.68 + 0.32 * tw, aTwinkle);',
+                    '    gl_PointSize = aSize * uPixelRatio * (0.9 + 0.2 * k);',
+                    '    vColor = aColor;',
+                    '    vAlpha = 0.55 + 0.45 * k;',
+                    '}'
+                ].join('\n'),
+                fragmentShader: [
+                    'uniform sampler2D uMap;',
+                    'varying vec3 vColor;',
+                    'varying float vAlpha;',
+                    'void main() {',
+                    '    float a = texture2D(uMap, gl_PointCoord).a * vAlpha;',
+                    '    if (a < 0.004) discard;',
+                    '    gl_FragColor = vec4(vColor * a, 1.0);',
+                    '}'
+                ].join('\n'),
+                transparent: true,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false,
+                depthTest: true
+            });
+            const starPoints = new THREE.Points(starGeo, starMat);
+            starPoints.frustumCulled = false;
+            starPoints.renderOrder = -10;
+            scene.add(starPoints);
+
+            // A few faint nebula washes for colour depth behind the stars.
+            const hazeTex = new THREE.CanvasTexture(makeSoftCircleTexture(128));
+            const hazeSpecs = [
+                { x: -13, y: 15, z: -86, s: 60, c: '#27506b', o: 0.3 },
+                { x: 8, y: 20, z: -90, s: 52, c: '#5e3a26', o: 0.18 },
+                { x: 25, y: 10, z: -88, s: 58, c: '#2a2d63', o: 0.25 },
+                { x: -29, y: 5, z: -84, s: 50, c: '#1c4a52', o: 0.19 },
+                { x: 30, y: 23, z: -92, s: 46, c: '#3a2a52', o: 0.18 }
+            ];
+            const hazeSprites = [];
+            for (let i = 0; i < hazeSpecs.length; i++) {
+                const h = hazeSpecs[i];
+                const mat = new THREE.SpriteMaterial({
+                    map: hazeTex,
+                    color: new THREE.Color(h.c),
+                    transparent: true,
+                    opacity: h.o,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false,
+                    depthTest: false
+                });
+                const sp = new THREE.Sprite(mat);
+                sp.position.set(h.x, h.y, h.z);
+                sp.scale.set(h.s, h.s * 0.8, 1);
+                sp.renderOrder = -20;
+                scene.add(sp);
+                hazeSprites.push(sp);
+            }
+
+            // ---------------------------------------------------------------
+            // Planetoid terrain
+            // ---------------------------------------------------------------
+            const CAMP_DIR = diskDir(0.0, 0.36);
+            const ASTRO_DIR = diskDir(0.145, 0.19);
+            const RIDGE_DIR = diskDir(0.19, 0.2);
+            const CAMP_BASE_HEIGHT = 0.15;
+
+            function terrainHeight(dir) {
+                let h = 0;
+                h += fbm3(dir.x * 1.7 + 11.3, dir.y * 1.7 - 4.7, dir.z * 1.7 + 8.1, 4) * 0.34;
+                h += (ridged3(dir.x * 3.1 - 2.1, dir.y * 3.1 + 6.4, dir.z * 3.1 - 3.3, 3) - 0.5) * 0.2;
+                h += fbm3(dir.x * 8.6 + 1.7, dir.y * 8.6 + 2.2, dir.z * 8.6 - 5.4, 2) * 0.06;
+
+                // Flattened clearing for the campfire.
+                const dCamp = Math.acos(clamp(dir.dot(CAMP_DIR), -1, 1));
+                const shelf = 1 - smoothstep(dCamp, 0.075, 0.33);
+                h = lerp(h, CAMP_BASE_HEIGHT, shelf);
+
+                // Raised foreground ridge beneath the astronaut.
+                const dRidge = Math.acos(clamp(dir.dot(RIDGE_DIR), -1, 1));
+                h += 0.2 * Math.exp(-Math.pow(dRidge / 0.27, 2));
+                return h;
+            }
+            function surfacePoint(dir, lift) {
+                return dir.clone().multiplyScalar(PLANET_R + terrainHeight(dir) + (lift || 0));
+            }
+
+            const rockTextures = makeRockTextures(isSmall ? 224 : 384);
+            const planetDetail = isSmall ? 42 : 64;
+            const planetGeoRaw = new THREE.IcosahedronGeometry(1, planetDetail);
+            const pPos = planetGeoRaw.attributes.position;
+            const dirScratch = new THREE.Vector3();
+            for (let i = 0; i < pPos.count; i++) {
+                dirScratch.fromBufferAttribute(pPos, i).normalize();
+                const radius = PLANET_R + terrainHeight(dirScratch);
+                pPos.setXYZ(i, dirScratch.x * radius, dirScratch.y * radius, dirScratch.z * radius);
+            }
+            const planetGeo = mergeVertices(planetGeoRaw, 0.0006);
+            planetGeo.computeVertexNormals();
+
+            const planetMat = new THREE.MeshStandardMaterial({
+                map: rockTextures.albedo,
+                bumpMap: rockTextures.bump,
+                bumpScale: 0.14,
+                color: 0xf7efe3,
+                roughness: 0.97,
+                metalness: 0.02
+            });
+            const rimColor = new THREE.Color(0x6a9bd1);
+            const rimPower = 3.8;
+            const rimStrength = 0.38;
+            planetMat.onBeforeCompile = function (shader) {
+                shader.uniforms.uRimColor = { value: rimColor };
+                shader.uniforms.uRimPower = { value: rimPower };
+                shader.uniforms.uRimStrength = { value: rimStrength };
+                shader.fragmentShader = 'uniform vec3 uRimColor;\nuniform float uRimPower;\nuniform float uRimStrength;\n' +
+                    shader.fragmentShader.replace(
+                        '#include <emissivemap_fragment>',
+                        [
+                            '#include <emissivemap_fragment>',
+                            'float owFresnel = pow(1.0 - clamp(dot(normalize(normal), normalize(vViewPosition)), 0.0, 1.0), uRimPower);',
+                            'totalEmissiveRadiance += uRimColor * owFresnel * uRimStrength;'
+                        ].join('\n')
+                    );
+            };
+            planetMat.customProgramCacheKey = function () { return 'ow-planet-rim-v1'; };
+
+            const planet = new THREE.Mesh(planetGeo, planetMat);
+            planet.receiveShadow = true;
+            planetRoot.add(planet);
+
+            // ---------------------------------------------------------------
+            // Starlight and ambient fill
+            // ---------------------------------------------------------------
+            scene.add(new THREE.HemisphereLight(0x36485e, 0x1c110b, 0.26));
+            const keyLight = new THREE.DirectionalLight(0xd6d2ca, 1.25);
+            keyLight.position.set(-6.5, 8.5, 6.5);
+            scene.add(keyLight);
+            const rimBackLight = new THREE.DirectionalLight(0x2a5f88, 0.26);
+            rimBackLight.position.set(7, -3, -4);
+            scene.add(rimBackLight);
+
+
+
+            // ---------------------------------------------------------------
+            // Geometry colouring helper
+            // ---------------------------------------------------------------
+            function colorizeGeometry(geo, color, jitter, rng) {
+                const count = geo.attributes.position.count;
+                const arr = new Float32Array(count * 3);
+                const c = new THREE.Color();
+                for (let i = 0; i < count; i++) {
+                    const k = 1 + (rng() - 0.5) * 2 * (jitter || 0);
+                    c.copy(color).multiplyScalar(k);
+                    arr[i * 3] = c.r; arr[i * 3 + 1] = c.g; arr[i * 3 + 2] = c.b;
+                }
+                geo.setAttribute('color', new THREE.BufferAttribute(arr, 3));
+                return geo;
+            }
+
+            // ---------------------------------------------------------------
+            // Conifer pines: tapered trunks + jittered branch whorls, merged per
+            // variant then instanced across the ridge and camp clearing.
+            // ---------------------------------------------------------------
+            function buildPineGeometry(seed, height) {
+                const rng = mulberry32(seed);
+                const parts = [];
+                const Y = new THREE.Vector3(0, 1, 0);
+                const q = new THREE.Quaternion();
+                const trunkH = height * 0.92;
+                const trunk = new THREE.CylinderGeometry(height * 0.016, height * 0.052, trunkH, 6, 4, false);
+                trunk.translate(0, trunkH / 2, 0);
+                parts.push(colorizeGeometry(trunk, new THREE.Color('#2f2017'), 0.1, rng));
+
+                function needleColor(t) {
+                    return new THREE.Color().setHSL(
+                        0.35 + rng() * 0.055,
+                        0.2 + rng() * 0.1,
+                        0.085 + rng() * 0.04 + t * 0.03
+                    );
+                }
+
+                // Dense overlapping tiers: each whorl carries 6-8 short, thick
+                // boughs tilted slightly down, plus an inner skirt of shorter
+                // tufts offset by half a step so the silhouette stays conical.
+                const whorls = 15 + Math.floor(rng() * 4);
+                const maxR = height * (0.235 + rng() * 0.04);
+                for (let w = 0; w < whorls; w++) {
+                    const t = 0.1 + 0.84 * (w / (whorls - 1));
+                    const y = height * t;
+                    const radius = maxR * Math.pow(1 - t, 0.78) + 0.022;
+                    const branches = 6 + Math.floor(rng() * 3);
+                    const azBase = rng() * TAU;
+                    for (let b = 0; b < branches; b++) {
+                        const az = azBase + (b / branches) * TAU + (rng() - 0.5) * 0.42;
+                        const droop = 0.16 + rng() * 0.22 + (1 - t) * 0.12;
+                        const len = radius * (0.86 + rng() * 0.32);
+                        const thick = len * (0.34 + rng() * 0.1);
+                        const cone = new THREE.ConeGeometry(thick, len, 4, 1, false);
+                        cone.translate(0, len * 0.5, 0);
+                        cone.scale(1, 1, 0.82);
+                        const cosD = Math.cos(droop), sinD = Math.sin(droop);
+                        const dir = new THREE.Vector3(Math.cos(az) * cosD, -sinD, Math.sin(az) * cosD).normalize();
+                        q.setFromUnitVectors(Y, dir);
+                        cone.applyQuaternion(q);
+                        cone.translate(Math.cos(az) * 0.008, y, Math.sin(az) * 0.008);
+                        parts.push(colorizeGeometry(cone, needleColor(t), 0.12, rng));
+                    }
+                    if (w < whorls - 5 && w % 2 === 0) {
+                        const skirtR = radius * 0.56;
+                        for (let b = 0; b < 3; b++) {
+                            const az = azBase + 0.5 + (b / 3) * TAU + rng() * 0.6;
+                            const len = skirtR * (0.9 + rng() * 0.3);
+                            const cone = new THREE.ConeGeometry(len * 0.36, len, 4, 1, false);
+                            cone.translate(0, len * 0.5, 0);
+                            const dir = new THREE.Vector3(Math.cos(az) * 0.96, -0.28, Math.sin(az) * 0.96).normalize();
+                            q.setFromUnitVectors(Y, dir);
+                            cone.applyQuaternion(q);
+                            cone.translate(0, y + height * 0.012, 0);
+                            parts.push(colorizeGeometry(cone, needleColor(t), 0.12, rng));
+                        }
+                    }
+                }
+                // Top spire
+                const spireLen = height * 0.2;
+                const spire = new THREE.ConeGeometry(height * 0.04, spireLen, 5, 1, false);
+                spire.translate(0, height * 0.885 + spireLen * 0.5, 0);
+                parts.push(colorizeGeometry(spire, new THREE.Color().setHSL(0.355, 0.22, 0.13), 0.08, rng));
+                const merged = mergeGeometries(parts, false);
+                merged.computeBoundingSphere();
+                return merged;
+            }
+
+            const pineHeights = [0.95, 1.15, 1.35];
+            const pineGeos = pineHeights.map(function (h, i) { return buildPineGeometry(5101 + i * 97, h); });
+            const pineMat = new THREE.MeshStandardMaterial({
+                vertexColors: true,
+                roughness: 0.92,
+                metalness: 0.0,
+                flatShading: true
+            });
+
+            const treeRng = mulberry32(90210);
+            const treeSpots = [];
+            function treeClear(sx, sy, minDist) {
+                if (sx * sx + sy * sy > 0.972) return false;
+                if (Math.hypot(sx - 0.0, sy - 0.36) < 0.21) return false;
+                if (Math.hypot(sx - 0.145, sy - 0.19) < 0.17) return false;
+                for (let i = 0; i < treeSpots.length; i++) {
+                    if (Math.hypot(sx - treeSpots[i].sx, sy - treeSpots[i].sy) < minDist) return false;
+                }
+                return true;
+            }
+            function addTreeSpot(sx, sy, scaleMin, scaleMax, minDist) {
+                if (!treeClear(sx, sy, minDist)) return false;
+                treeSpots.push({
+                    sx: sx, sy: sy,
+                    scale: lerp(scaleMin, scaleMax, treeRng()),
+                    variant: Math.floor(treeRng() * 3),
+                    yaw: treeRng() * TAU,
+                    squash: 0.9 + treeRng() * 0.18,
+                    tint: 0.82 + treeRng() * 0.3,
+                    warmth: treeRng()
+                });
+                return true;
+            }
+
+            // Cluster 1: upper-left ridge close to the limb.
+            const ridgeTarget = isSmall ? 19 : 30;
+            for (let tries = 0; tries < 2400 && treeSpots.length < ridgeTarget; tries++) {
+                const sx = -0.92 + treeRng() * 0.74;
+                const sy = 0.24 + treeRng() * 0.72;
+                const rad = Math.hypot(sx, sy);
+                if (rad < 0.58 || rad > 0.975) continue;
+                addTreeSpot(sx, sy, 0.62, 1.0, 0.062);
+            }
+            // Cluster 2: a loose ring behind and beside the campfire, kept open on
+            // the camera-facing (lower) side so the fire stays readable.
+            const campTarget = ridgeTarget + (isSmall ? 9 : 16);
+            for (let tries = 0; tries < 1600 && treeSpots.length < campTarget; tries++) {
+                const ang = treeRng() * TAU;
+                const rad = 0.22 + treeRng() * 0.24;
+                const dx = Math.cos(ang), dy = Math.sin(ang);
+                if (dy < -0.12 && Math.abs(dx) < 0.78) continue; // keep foreground open
+                addTreeSpot(0.0 + dx * rad, 0.36 + dy * rad, 0.56, 0.86, 0.075);
+            }
+            // Cluster 3: a couple of framing trees near the right edge.
+            addTreeSpot(0.63, 0.05, 0.62, 0.82, 0.05);
+            addTreeSpot(0.58, 0.27, 0.52, 0.7, 0.05);
+            if (!isSmall) addTreeSpot(0.72, 0.2, 0.55, 0.75, 0.05);
+
+            const treeByVariant = [[], [], []];
+            treeSpots.forEach(function (s) { treeByVariant[s.variant].push(s); });
+
+            const qAlign = new THREE.Quaternion();
+            const qYaw = new THREE.Quaternion();
+            const qFinal = new THREE.Quaternion();
+            const m4 = new THREE.Matrix4();
+            const vScale = new THREE.Vector3();
+            const vPos = new THREE.Vector3();
+            const cInst = new THREE.Color();
+            treeByVariant.forEach(function (spots, vi) {
+                if (!spots.length) return;
+                const mesh = new THREE.InstancedMesh(pineGeos[vi], pineMat, spots.length);
+                const geoHeight = pineHeights[vi];
+                for (let i = 0; i < spots.length; i++) {
+                    const s = spots[i];
+                    const dir = diskDir(s.sx, s.sy);
+                    vPos.copy(dir).multiplyScalar(PLANET_R + terrainHeight(dir) - 0.035);
+                    qAlign.setFromUnitVectors(WORLD_UP, dir);
+                    qYaw.setFromAxisAngle(WORLD_UP, s.yaw);
+                    qFinal.copy(qAlign).multiply(qYaw);
+                    vScale.set(s.scale, s.scale * s.squash, s.scale);
+                    m4.compose(vPos, qFinal, vScale);
+                    mesh.setMatrixAt(i, m4);
+                    // Slight per-tree tint; trees nearest the fire stay a touch warmer.
+                    const warm = Math.max(0, 1 - Math.hypot(s.sx - 0.0, s.sy - 0.36) / 0.55);
+                    cInst.setRGB(
+                        s.tint + warm * 0.12 * s.warmth,
+                        s.tint + warm * 0.04 * s.warmth,
+                        s.tint - warm * 0.06 * s.warmth
+                    );
+                    mesh.setColorAt(i, cInst);
+                }
+                mesh.instanceMatrix.needsUpdate = true;
+                if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+                mesh.castShadow = true;
+                mesh.receiveShadow = true;
+                mesh.frustumCulled = false;
+                planetRoot.add(mesh);
+            });
+
+            // ---------------------------------------------------------------
+            // Low-poly boulders
+            // ---------------------------------------------------------------
+            function buildRockGeometry(seed, detail, stretch) {
+                const geo = new THREE.IcosahedronGeometry(1, detail);
+                const pos = geo.attributes.position;
+                for (let i = 0; i < pos.count; i++) {
+                    const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+                    const k = 0.74 + 0.48 * hash3(Math.round(x * 41), Math.round(y * 41), Math.round(z * 41) + seed);
+                    pos.setXYZ(i, x * k * stretch[0], y * k * stretch[1], z * k * stretch[2]);
+                }
+                geo.computeVertexNormals();
+                return geo;
+            }
+            const boulderGeos = [
+                buildRockGeometry(3, 0, [1.0, 0.72, 0.86]),
+                buildRockGeometry(17, 0, [0.9, 0.95, 1.0]),
+                buildRockGeometry(29, 1, [1.0, 0.62, 0.9])
+            ];
+            const boulderMat = new THREE.MeshStandardMaterial({
+                color: 0x6e655c,
+                roughness: 0.96,
+                metalness: 0.02,
+                flatShading: true
+            });
+            const boulderRng = mulberry32(7771);
+            const boulderSpots = [[], [], []];
+            const boulderTarget = isSmall ? 15 : 26;
+            let boulderCount = 0;
+            for (let tries = 0; tries < 900 && boulderCount < boulderTarget; tries++) {
+                const ang = boulderRng() * TAU;
+                const rad = Math.sqrt(boulderRng()) * 0.9 + 0.04;
+                const sx = Math.cos(ang) * rad;
+                const sy = 0.02 + Math.sin(ang) * rad;
+                if (sx * sx + sy * sy > 0.95) continue;
+                if (Math.hypot(sx - 0.0, sy - 0.36) < 0.2) continue;
+                if (Math.hypot(sx - 0.145, sy - 0.19) < 0.15) continue;
+                const vi = Math.floor(boulderRng() * 3);
+                const big = boulderRng() < 0.16;
+                boulderSpots[vi].push({
+                    sx: sx, sy: sy,
+                    scale: big ? 0.13 + boulderRng() * 0.1 : 0.045 + boulderRng() * 0.075,
+                    yaw: boulderRng() * TAU,
+                    tint: 0.72 + boulderRng() * 0.5,
+                    warmth: boulderRng()
+                });
+                boulderCount++;
+            }
+            boulderSpots.forEach(function (spots, vi) {
+                if (!spots.length) return;
+                const mesh = new THREE.InstancedMesh(boulderGeos[vi], boulderMat, spots.length);
+                for (let i = 0; i < spots.length; i++) {
+                    const s = spots[i];
+                    const dir = diskDir(s.sx, s.sy);
+                    vPos.copy(dir).multiplyScalar(PLANET_R + terrainHeight(dir) - s.scale * 0.34);
+                    qAlign.setFromUnitVectors(WORLD_UP, dir);
+                    qYaw.setFromAxisAngle(WORLD_UP, s.yaw);
+                    qFinal.copy(qAlign).multiply(qYaw);
+                    vScale.set(s.scale, s.scale, s.scale);
+                    m4.compose(vPos, qFinal, vScale);
+                    mesh.setMatrixAt(i, m4);
+                    const warm = Math.max(0, 1 - Math.hypot(s.sx - 0.0, s.sy - 0.36) / 0.45);
+                    cInst.setRGB(
+                        s.tint + warm * 0.2 * s.warmth,
+                        s.tint + warm * 0.07 * s.warmth,
+                        s.tint - warm * 0.08 * s.warmth
+                    );
+                    mesh.setColorAt(i, cInst);
+                }
+                mesh.instanceMatrix.needsUpdate = true;
+                if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+                mesh.castShadow = true;
+                mesh.receiveShadow = true;
+                mesh.frustumCulled = false;
+                planetRoot.add(mesh);
+            });
+
+            // ---------------------------------------------------------------
+            // Campfire: crossed logs, embers, flames, shadow-casting light
+            // ---------------------------------------------------------------
+            const campGroup = new THREE.Group();
+            campGroup.position.copy(surfacePoint(CAMP_DIR));
+            campGroup.quaternion.setFromUnitVectors(WORLD_UP, CAMP_DIR);
+            planetRoot.add(campGroup);
+
+            const charMat = new THREE.MeshStandardMaterial({
+                color: 0x2a1b13,
+                roughness: 0.96,
+                metalness: 0.0,
+                emissive: 0x2a0c02,
+                emissiveIntensity: 0.55
+            });
+            const stoneMat = new THREE.MeshStandardMaterial({
+                color: 0x5d5349,
+                roughness: 0.96,
+                metalness: 0.01,
+                flatShading: true
+            });
+            const logGeo = new THREE.CylinderGeometry(0.022, 0.03, 0.31, 6, 2, false);
+            for (let i = 0; i < 6; i++) {
+                const ang = i * 2.39996 + 0.4;
+                const isFlat = i >= 4;
+                const log = new THREE.Mesh(logGeo, charMat);
+                if (isFlat) {
+                    const r = 0.05 + (i - 4) * 0.035;
+                    log.position.set(Math.cos(ang) * r, 0.03 + (i - 4) * 0.018, Math.sin(ang) * r);
+                    log.rotation.set(Math.PI / 2 + 0.06, ang + 0.9, 0.1);
+                } else {
+                    const baseR = 0.115;
+                    const base = new THREE.Vector3(Math.cos(ang) * baseR, 0.012, Math.sin(ang) * baseR);
+                    const top = new THREE.Vector3(Math.cos(ang + 0.6) * 0.02, 0.29, Math.sin(ang + 0.6) * 0.02);
+                    const dir = top.clone().sub(base);
+                    const len = dir.length();
+                    dir.normalize();
+                    log.scale.set(1, len / 0.31, 1);
+                    log.position.copy(base).addScaledVector(dir, len * 0.5);
+                    log.quaternion.setFromUnitVectors(WORLD_UP, dir);
+                }
+                log.castShadow = true;
+                campGroup.add(log);
+            }
+            // Fire-ring stones
+            const ringGeo = new THREE.IcosahedronGeometry(0.055, 0);
+            for (let i = 0; i < 9; i++) {
+                const ang = (i / 9) * TAU + 0.35;
+                const st = new THREE.Mesh(ringGeo, stoneMat);
+                const sc = 0.72 + hash3(i, 3, 9) * 0.5;
+                st.scale.set(sc * 0.9, sc * 0.62, sc);
+                st.position.set(Math.cos(ang) * 0.185, 0.028, Math.sin(ang) * 0.185);
+                st.rotation.set(i * 0.7, ang * 1.3, i * 0.4);
+                st.castShadow = true;
+                st.receiveShadow = true;
+                campGroup.add(st);
+            }
+            // Ember bed (HDR colours feed the bloom pass)
+            const emberGeo = new THREE.IcosahedronGeometry(1, 0);
+            const emberRng = mulberry32(1818);
+            const emberData = [
+                { color: [2.2, 0.62, 0.12], scale: 0.036 },
+                { color: [1.6, 0.36, 0.07], scale: 0.03 },
+                { color: [2.5, 0.85, 0.18], scale: 0.024 },
+                { color: [1.35, 0.3, 0.06], scale: 0.04 },
+                { color: [1.95, 0.5, 0.1], scale: 0.026 }
+            ];
+            const emberMats = [];
+            for (let i = 0; i < 11; i++) {
+                const spec = emberData[i % emberData.length];
+                const mat = new THREE.MeshBasicMaterial({ color: new THREE.Color(spec.color[0], spec.color[1], spec.color[2]) });
+                emberMats.push(mat);
+                const e = new THREE.Mesh(emberGeo, mat);
+                const ang = emberRng() * TAU, rad = emberRng() * 0.085;
+                e.position.set(Math.cos(ang) * rad, 0.022 + emberRng() * 0.035, Math.sin(ang) * rad);
+                const s = spec.scale * (0.7 + emberRng() * 0.7);
+                e.scale.set(s, s * 0.6, s);
+                e.rotation.set(emberRng() * 3, emberRng() * 3, emberRng() * 3);
+                campGroup.add(e);
+            }
+
+            // Flames: billboard sprites using a painted teardrop gradient.
+            const flameTex = makeFlameTexture();
+            const flameSpecs = [
+                { x: 0.0, z: 0.01, y: 0.25, w: 0.3, h: 0.56, order: 3, phase: 0.0 },
+                { x: -0.075, z: 0.03, y: 0.21, w: 0.2, h: 0.4, order: 2, phase: 1.4 },
+                { x: 0.07, z: 0.02, y: 0.2, w: 0.18, h: 0.36, order: 2, phase: 2.7 },
+                { x: 0.01, z: 0.05, y: 0.2, w: 0.15, h: 0.3, order: 4, phase: 4.1 }
+            ];
+            const flameSprites = flameSpecs.map(function (f) {
+                const mat = new THREE.SpriteMaterial({
+                    map: flameTex,
+                    color: new THREE.Color(1.0, 0.88, 0.72),
+                    transparent: true,
+                    opacity: 0.9,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false,
+                    depthTest: true
+                });
+                const sp = new THREE.Sprite(mat);
+                sp.center.set(0.5, 0.12);
+                sp.position.set(f.x, f.y, f.z);
+                sp.scale.set(f.w, f.h, 1);
+                sp.renderOrder = f.order;
+                sp.userData = f;
+                campGroup.add(sp);
+                return sp;
+            });
+
+            const fireLight = new THREE.PointLight(0xff7d2c, isSmall ? 3.3 : 4.6, 14, 2);
+            fireLight.position.set(0, 0.36, 0.02);
+            fireLight.castShadow = true;
+            fireLight.shadow.mapSize.set(isSmall ? 512 : 1024, isSmall ? 512 : 1024);
+            fireLight.shadow.camera.near = 0.06;
+            fireLight.shadow.camera.far = 13;
+            fireLight.shadow.bias = -0.0018;
+            fireLight.shadow.normalBias = 0.035;
+            fireLight.shadow.radius = 2.4;
+            campGroup.add(fireLight);
+
+            // Soft warm bounce just above the embers so the fire pit itself glows.
+            const fireGlow = new THREE.PointLight(0xff6a1a, isSmall ? 0.36 : 0.5, 2.4, 2);
+            fireGlow.position.set(0, 0.22, 0.05);
+            campGroup.add(fireGlow);
+
+            // ---------------------------------------------------------------
+            // Smoke: billboarded sprites drifting diagonally up-left
+            // ---------------------------------------------------------------
+            const smokeTex = makeSmokeTexture();
+            const smokeCount = isSmall ? 9 : 16;
+            const smokeRng = mulberry32(5511);
+            const qCampInv = campGroup.quaternion.clone().invert();
+            const smokeRight = RIGHT.clone().applyQuaternion(qCampInv);
+            const smokeUp = UP.clone().applyQuaternion(qCampInv);
+            const smokeView = VIEW.clone().applyQuaternion(qCampInv);
+            const smokeDrift = new THREE.Vector3()
+                .addScaledVector(smokeRight, -0.6)
+                .addScaledVector(smokeUp, 0.98)
+                .addScaledVector(smokeView, 0.12)
+                .normalize();
+            const smokeSprites = [];
+            for (let i = 0; i < smokeCount; i++) {
+                const mat = new THREE.SpriteMaterial({
+                    map: smokeTex,
+                    color: new THREE.Color().setHSL(0.065, 0.16, 0.52 + smokeRng() * 0.12),
+                    transparent: true,
+                    opacity: 0,
+                    depthWrite: false,
+                    depthTest: true,
+                    rotation: (smokeRng() - 0.5) * 1.2
+                });
+                const sp = new THREE.Sprite(mat);
+                sp.renderOrder = 1;
+                sp.userData = {
+                    phase: i / smokeCount + smokeRng() * 0.08,
+                    speed: 0.085 + smokeRng() * 0.055,
+                    wobble: 0.7 + smokeRng() * 0.8,
+                    spin: (smokeRng() - 0.5) * 0.45,
+                    baseRot: mat.rotation,
+                    spreadX: (smokeRng() - 0.5) * 0.09,
+                    spreadZ: (smokeRng() - 0.5) * 0.08,
+                    size: 0.72 + smokeRng() * 0.5,
+                    maxOpacity: (isSmall ? 0.26 : 0.22) * (0.72 + smokeRng() * 0.4)
+                };
+                campGroup.add(sp);
+                smokeSprites.push(sp);
+            }
+
+
+            // ---------------------------------------------------------------
+            // Astronaut silhouette on the foreground ridge.
+            // Visor reflections use a lightweight procedural equirect canvas
+            // environment (no CubeCamera / PMREM render cost at startup).
+            // ---------------------------------------------------------------
+            function makeEnvTexture() {
+                const c = document.createElement('canvas');
+                c.width = 512; c.height = 256;
+                const ctx = c.getContext('2d');
+                const bg = ctx.createLinearGradient(0, 0, 0, 256);
+                bg.addColorStop(0, '#040a16');
+                bg.addColorStop(0.46, '#020407');
+                bg.addColorStop(0.62, '#07090d');
+                bg.addColorStop(1, '#120905');
+                ctx.fillStyle = bg;
+                ctx.fillRect(0, 0, 512, 256);
+
+                // Warm ember glow near the horizon.
+                const warm = ctx.createRadialGradient(150, 200, 4, 150, 200, 190);
+                warm.addColorStop(0, 'rgba(255,158,76,0.95)');
+                warm.addColorStop(0.16, 'rgba(255,112,42,0.62)');
+                warm.addColorStop(0.46, 'rgba(128,54,20,0.24)');
+                warm.addColorStop(1, 'rgba(0,0,0,0)');
+                ctx.fillStyle = warm;
+                ctx.fillRect(0, 70, 512, 186);
+
+                // Cool starlight cloud in the upper sky.
+                const cool = ctx.createRadialGradient(360, 56, 2, 360, 56, 150);
+                cool.addColorStop(0, 'rgba(226,240,255,0.95)');
+                cool.addColorStop(0.08, 'rgba(154,202,255,0.66)');
+                cool.addColorStop(0.34, 'rgba(52,92,142,0.26)');
+                cool.addColorStop(1, 'rgba(0,0,0,0)');
+                ctx.fillStyle = cool;
+                ctx.fillRect(0, 0, 512, 230);
+
+                // Star speckle.
+                const sr = mulberry32(77);
+                for (let i = 0; i < 150; i++) {
+                    const x = sr() * 512, y = sr() * 196, r = 0.4 + sr() * 1.25;
+                    ctx.fillStyle = 'rgba(255,' + (222 + Math.floor(sr() * 33)) + ',' + (204 + Math.floor(sr() * 50)) + ',' + (0.25 + sr() * 0.55) + ')';
+                    ctx.beginPath();
+                    ctx.arc(x, y, r, 0, TAU);
+                    ctx.fill();
+                }
+                // Small rising sun / planet sliver on the horizon for a sharp specular.
+                const sliver = ctx.createRadialGradient(474, 152, 1, 474, 152, 66);
+                sliver.addColorStop(0, 'rgba(255,222,170,0.95)');
+                sliver.addColorStop(0.22, 'rgba(255,150,68,0.5)');
+                sliver.addColorStop(1, 'rgba(0,0,0,0)');
+                ctx.fillStyle = sliver;
+                ctx.fillRect(340, 76, 172, 152);
+
+                const tex = new THREE.CanvasTexture(c);
+                tex.mapping = THREE.EquirectangularReflectionMapping;
+                tex.colorSpace = THREE.SRGBColorSpace;
+                return tex;
+            }
+            const envTexture = makeEnvTexture();
+
+            function buildAstronaut() {
+                const g = new THREE.Group();
+                const suitMat = new THREE.MeshStandardMaterial({ color: 0x1b1816, roughness: 0.78, metalness: 0.08 });
+                const suitLite = new THREE.MeshStandardMaterial({ color: 0x272220, roughness: 0.7, metalness: 0.12 });
+                const packMat = new THREE.MeshStandardMaterial({ color: 0x111010, roughness: 0.86, metalness: 0.14 });
+                const metalMat = new THREE.MeshStandardMaterial({ color: 0x3b342d, roughness: 0.42, metalness: 0.72 });
+                const visorMat = new THREE.MeshStandardMaterial({
+                    color: 0x0a1622,
+                    emissive: 0x0a1824,
+                    emissiveIntensity: 0.85,
+                    metalness: 1.0,
+                    roughness: 0.06,
+                    envMap: envTexture,
+                    envMapIntensity: 2.9
+                });
+
+                function add(mesh, x, y, z) {
+                    mesh.position.set(x, y, z);
+                    mesh.castShadow = true;
+                    mesh.receiveShadow = true;
+                    g.add(mesh);
+                    return mesh;
+                }
+
+                // Legs and boots
+                const legGeo = new THREE.CapsuleGeometry(0.078, 0.28, 4, 10);
+                const bootGeo = new RoundedBoxGeometry(0.15, 0.095, 0.24, 2, 0.035);
+                [-1, 1].forEach(function (side) {
+                    const leg = add(new THREE.Mesh(legGeo, suitMat), side * 0.088, 0.33, 0);
+                    leg.rotation.z = side * 0.035;
+                    const boot = add(new THREE.Mesh(bootGeo, packMat), side * 0.09, 0.048, 0.032);
+                    boot.rotation.y = side * 0.1;
+                });
+
+                // Torso and hips
+                const torso = add(new THREE.Mesh(new THREE.CapsuleGeometry(0.17, 0.25, 5, 12), suitMat), 0, 0.74, 0);
+                torso.scale.set(1.0, 1.0, 0.78);
+                const belt = add(new THREE.Mesh(new THREE.CylinderGeometry(0.168, 0.176, 0.055, 16), metalMat), 0, 0.56, 0);
+                belt.scale.z = 0.8;
+
+                // Backpack with top roll, antenna and tanks
+                add(new THREE.Mesh(new RoundedBoxGeometry(0.31, 0.4, 0.17, 3, 0.045), packMat), 0, 0.745, -0.165);
+                add(new THREE.Mesh(new RoundedBoxGeometry(0.24, 0.09, 0.13, 2, 0.035), suitLite), 0, 0.965, -0.165);
+                const tankGeo = new THREE.CapsuleGeometry(0.042, 0.2, 4, 10);
+                [-1, 1].forEach(function (side) {
+                    add(new THREE.Mesh(tankGeo, packMat), side * 0.085, 0.76, -0.265);
+                });
+                const antenna = add(new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.008, 0.24, 6), metalMat), 0.125, 1.1, -0.19);
+                antenna.rotation.z = -0.16;
+                const antennaTip = add(new THREE.Mesh(new THREE.SphereGeometry(0.013, 8, 6),
+                    new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 0.72, 0.2) })), 0.145, 1.222, -0.19);
+                antennaTip.castShadow = false;
+
+                // Arms with shoulder pads
+                const armGeo = new THREE.CapsuleGeometry(0.057, 0.25, 4, 10);
+                [-1, 1].forEach(function (side) {
+                    const arm = add(new THREE.Mesh(armGeo, suitMat), side * 0.222, 0.72, 0.012);
+                    arm.rotation.z = side * 0.17;
+                    arm.rotation.x = -0.1;
+                    const pad = add(new THREE.Mesh(new THREE.SphereGeometry(0.082, 14, 10), suitLite), side * 0.212, 0.895, 0.008);
+                    pad.scale.set(1.0, 0.72, 0.92);
+                });
+
+                // Neck ring, helmet, reflective visor
+                add(new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.13, 0.06, 18), metalMat), 0, 1.025, 0);
+                const helmetY = 1.165;
+                const helmet = add(new THREE.Mesh(new THREE.SphereGeometry(0.186, 28, 20), suitLite), 0, helmetY, 0.004);
+                helmet.scale.set(1.0, 1.02, 1.03);
+                const visor = add(new THREE.Mesh(
+                    new THREE.SphereGeometry(0.191, 26, 18, Math.PI / 2 - 0.95, 1.9, 0.72, 1.05),
+                    visorMat
+                ), 0, helmetY, 0.004);
+
+                // Subtle warm rim highlights (helmet crown + fire-facing shoulder)
+                // A thin crescent band across the crown, facing the fire side,
+                // reads as a cast rim light instead of a pasted-on highlight.
+                const warmRimA = new THREE.MeshBasicMaterial({
+                    color: new THREE.Color(1.0, 0.34, 0.11).multiplyScalar(0.95),
+                    transparent: true, opacity: 0.52,
+                    blending: THREE.AdditiveBlending, depthWrite: false
+                });
+                const helmRim = new THREE.Mesh(new THREE.SphereGeometry(0.1925, 28, 6, 0.2, 2.15, 0.34, 0.115), warmRimA);
+                helmRim.position.set(0, helmetY, 0.004);
+                helmRim.rotation.set(-0.2, 0, 0.26);
+                helmRim.renderOrder = 5;
+                g.add(helmRim);
+
+                const warmRimB = new THREE.MeshBasicMaterial({
+                    color: new THREE.Color(1.0, 0.4, 0.13).multiplyScalar(1.25),
+                    transparent: true, opacity: 0.6,
+                    blending: THREE.AdditiveBlending, depthWrite: false
+                });
+                const shoulderRim = new THREE.Mesh(new THREE.TorusGeometry(0.076, 0.0075, 6, 20, Math.PI * 0.95), warmRimB);
+                shoulderRim.position.set(-0.216, 0.903, 0.012);
+                shoulderRim.rotation.set(-0.35, 0, 0.12);
+                shoulderRim.renderOrder = 5;
+                g.add(shoulderRim);
+
+                return g;
+            }
+
+            const astronaut = buildAstronaut();
+            const astroPos = surfacePoint(ASTRO_DIR);
+            // Lean the figure slightly toward screen-up so it reads as a tall
+            // silhouette instead of a foreshortened shape on the curved ridge.
+            const astroY = ASTRO_DIR.clone().addScaledVector(UP, 0.55).normalize();
+            const astroToCam = astroPos.clone().negate().normalize();
+            const astroProjCam = astroToCam.clone().addScaledVector(astroY, -astroToCam.dot(astroY)).normalize();
+            const astroToFire = surfacePoint(CAMP_DIR).sub(astroPos);
+            const astroProjFire = astroToFire.clone().addScaledVector(astroY, -astroToFire.dot(astroY)).normalize();
+            const astroZ = astroProjCam.clone().multiplyScalar(0.8).addScaledVector(astroProjFire, 0.62).normalize();
+            const astroX = new THREE.Vector3().crossVectors(astroY, astroZ).normalize();
+            astroZ.crossVectors(astroX, astroY).normalize();
+            const astroBasis = new THREE.Matrix4().makeBasis(astroX, astroY, astroZ);
+            astronaut.quaternion.setFromRotationMatrix(astroBasis);
+            astronaut.position.copy(astroPos).addScaledVector(astroY, -0.015);
+            astronaut.scale.setScalar(isSmall ? 1.0 : 0.96);
+            planetRoot.add(astronaut);
+
+
+            // ---------------------------------------------------------------
+            // Post-processing: RenderPass -> subtle UnrealBloom -> OutputPass
+            // (ACES tone mapping + sRGB conversion happen once, in OutputPass).
+            // ---------------------------------------------------------------
+            const fireBaseIntensity = fireLight.intensity;
+            const fireGlowBase = fireGlow.intensity;
+            let composer = null;
+            let bloomPass = null;
+
+            function setupComposer(w, h, dpr) {
+                try {
+                    if (!composer) {
+                        const rt = new THREE.WebGLRenderTarget(
+                            Math.max(1, Math.floor(w * dpr)),
+                            Math.max(1, Math.floor(h * dpr)),
+                            {
+                                type: THREE.HalfFloatType,
+                                samples: isSmall ? 0 : 4,
+                                depthBuffer: true,
+                                stencilBuffer: false
+                            }
+                        );
+                        composer = new EffectComposer(renderer, rt);
+                        composer.addPass(new RenderPass(scene, camera));
+                        bloomPass = new UnrealBloomPass(
+                            new THREE.Vector2(w, h),
+                            isSmall ? 0.28 : 0.34,
+                            0.52,
+                            0.9
+                        );
+                        composer.addPass(bloomPass);
+                        composer.addPass(new OutputPass());
+                    }
+                    composer.setPixelRatio(dpr);
+                    composer.setSize(w, h);
+                } catch (err) {
+                    console.warn('[scene] Post-processing unavailable, rendering directly.', err);
+                    composer = null;
+                }
+            }
+            function renderFrame() {
+                if (composer) composer.render();
+                else renderer.render(scene, camera);
+            }
+
+            // ---------------------------------------------------------------
+            // Animation state
+            // ---------------------------------------------------------------
+            let reduced = reduceQuery.matches;
+            let elapsed = 6.5;
+            let lastNow = 0;
+            let rafId = 0;
+            let running = false;
+            let subAccum = 0;
+            let currentW = 0;
+            let currentH = 0;
+            const baseFramePos = new THREE.Vector3().copy(basePlanetPos);
+
+            // Pointer parallax (subtle, desktop only)
+            let pointerX = 0, pointerY = 0, pointerTX = 0, pointerTY = 0;
+            window.addEventListener('pointermove', function (e) {
+                pointerTX = e.clientX / Math.max(1, window.innerWidth) - 0.5;
+                pointerTY = e.clientY / Math.max(1, window.innerHeight) - 0.5;
+            }, { passive: true });
+
+            const smokeTmp = new THREE.Vector3();
+
+            function updateFire(t) {
+                const flick = 0.86 + 0.1 * Math.sin(t * 11.3 + 0.4) +
+                    0.06 * Math.sin(t * 23.9 + 1.7) + 0.05 * Math.sin(t * 5.3);
+                fireLight.intensity = fireBaseIntensity * flick;
+                fireLight.position.set(
+                    Math.sin(t * 6.9) * 0.028,
+                    0.36 + Math.sin(t * 8.3 + 1.2) * 0.022,
+                    0.02 + Math.cos(t * 5.7) * 0.028
+                );
+                fireGlow.intensity = fireGlowBase * (0.84 + 0.16 * (0.5 + 0.5 * Math.sin(t * 12.1 + 0.8)));
+                for (let i = 0; i < flameSprites.length; i++) {
+                    const sp = flameSprites[i];
+                    const f = sp.userData;
+                    const n1 = Math.sin(t * 10.6 + f.phase * 3.1);
+                    const n2 = Math.sin(t * 17.3 + f.phase * 5.7 + 1.1);
+                    const n3 = Math.sin(t * 6.4 + f.phase);
+                    sp.scale.set(f.w * (1 - 0.075 * n1 + 0.05 * n3), f.h * (1 + 0.16 * n1 + 0.075 * n2), 1);
+                    sp.position.set(f.x + 0.016 * n3 + 0.007 * n2, f.y + 0.012 * n1, f.z);
+                    sp.material.opacity = 0.8 + 0.18 * (0.5 + 0.5 * n2);
+                }
+            }
+
+            function updateSmoke(t) {
+                for (let i = 0; i < smokeSprites.length; i++) {
+                    const sp = smokeSprites[i];
+                    const u = sp.userData;
+                    let life = (t * u.speed + u.phase) % 1;
+                    if (life < 0) life += 1;
+                    const rise = 1.55 * life;
+                    const wob = u.wobble;
+                    const lat = Math.sin(life * 5.4 * wob + u.phase * 19) * 0.14 * Math.pow(life, 1.15) +
+                        Math.sin(life * 11.0 + u.phase * 7) * 0.035 * life;
+                    const liftWob = Math.cos(life * 4.1 * wob + u.phase * 13) * 0.055 * life;
+                    const depthWob = Math.sin(life * 3.0 + u.phase * 5) * 0.06 * life;
+                    smokeTmp.set(u.spreadX, 0.15, u.spreadZ)
+                        .addScaledVector(smokeDrift, rise)
+                        .addScaledVector(smokeRight, lat)
+                        .addScaledVector(smokeUp, liftWob)
+                        .addScaledVector(smokeView, depthWob);
+                    sp.position.copy(smokeTmp);
+                    const sc = 0.15 + Math.pow(life, 0.85) * 1.05 * u.size;
+                    sp.scale.set(sc, sc * 0.92, 1);
+                    sp.material.rotation = u.baseRot + life * u.spin + Math.sin(life * 3.1 + u.phase * 9) * 0.18;
+                    sp.material.opacity = Math.pow(Math.sin(Math.PI * clamp(life, 0, 1)), 0.85) * (1 - 0.35 * life) * u.maxOpacity;
+                }
+            }
+
+            function update(t, dt) {
+                starMat.uniforms.uTime.value = t;
+                updateFire(t);
+                updateSmoke(t);
+                if (!reduced) {
+                    pointerX += (pointerTX - pointerX) * Math.min(1, dt * 2.6);
+                    pointerY += (pointerTY - pointerY) * Math.min(1, dt * 2.6);
+                    rig.rotation.set(
+                        Math.sin(t * 0.083 + 0.6) * 0.008 + pointerY * 0.015,
+                        Math.sin(t * 0.11) * 0.013 + Math.sin(t * 0.047 + 1.2) * 0.006 + pointerX * 0.024,
+                        Math.sin(t * 0.061) * 0.0038
+                    );
+                    // Ambient planet micro-sway (keeps the menu-side space calm).
+                    planetRoot.position.set(
+                        baseFramePos.x + Math.sin(t * 0.19) * 0.045,
+                        baseFramePos.y + Math.cos(t * 0.16) * 0.034,
+                        baseFramePos.z
+                    );
+                    for (let i = 0; i < hazeSprites.length; i++) {
+                        hazeSprites[i].material.opacity = hazeSpecs[i].o * (0.86 + 0.14 * Math.sin(t * 0.07 + i * 1.7));
+                    }
+                } else {
+                    rig.rotation.set(0, 0, 0);
+                    planetRoot.position.copy(baseFramePos);
+                }
+            }
+
+            // ---------------------------------------------------------------
+            // Resize (clean, DPR-capped)
+            // ---------------------------------------------------------------
+            function resize(force) {
+                const w = Math.max(1, window.innerWidth);
+                const h = Math.max(1, window.innerHeight);
+                if (!force && w === currentW && h === currentH) return;
+                currentW = w; currentH = h;
+                const dpr = Math.min(window.devicePixelRatio || 1, isSmall ? 1.25 : 1.6);
+                renderer.setPixelRatio(dpr);
+                renderer.setSize(w, h, false);
+                camera.aspect = w / h;
+                camera.updateProjectionMatrix();
+                const f = getFraming(w, h);
+                baseFramePos.set(f.x, f.y, f.z);
+                if (reduced || !running) planetRoot.position.copy(baseFramePos);
+                starMat.uniforms.uPixelRatio.value = dpr;
+                setupComposer(w, h, dpr);
+                if (!running) {
+                    update(elapsed, 0.016);
+                    renderFrame();
+                }
+            }
+
+            // ---------------------------------------------------------------
+            // Loop: pauses on hidden/admin/tracker, throttles dimmed subpages
+            // ---------------------------------------------------------------
+            function tick(now) {
+                rafId = requestAnimationFrame(tick);
+                if (document.hidden) { lastNow = now; return; }
+                const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));
+                lastNow = now;
+                if (body.classList.contains('tab-admin') || body.classList.contains('tab-tracker')) return;
+                if (!body.classList.contains('tab-home')) {
+                    subAccum += dt;
+                    if (subAccum < 0.09) return;
+                    const step = Math.min(subAccum, 0.25);
+                    subAccum = 0;
+                    elapsed += step;
+                    update(elapsed, step);
+                    renderFrame();
+                    return;
+                }
+                subAccum = 0;
+                elapsed += dt;
+                update(elapsed, dt);
+                renderFrame();
+            }
+            function setRunning(on) {
+                const should = on && !reduced;
+                if (should && !running) {
+                    running = true;
+                    lastNow = performance.now();
+                    rafId = requestAnimationFrame(tick);
+                } else if (!should && running) {
+                    running = false;
+                    cancelAnimationFrame(rafId);
+                    rafId = 0;
+                }
+            }
+
+            document.addEventListener('visibilitychange', function () {
+                if (!document.hidden) lastNow = performance.now();
+            });
+
+            let resizePending = false;
+            window.addEventListener('resize', function () {
+                if (resizePending) return;
+                resizePending = true;
+                requestAnimationFrame(function () {
+                    resizePending = false;
+                    resize(false);
+                });
+            });
+
+            // Hook used by switchTab() for body tab classes and reduced-motion repaints.
+            window.__owSpace = {
+                onTab: function (tab) {
+                    if (reduced) {
+                        if (tab === 'home') { update(elapsed, 0.016); renderFrame(); }
+                        return;
+                    }
+                    if (tab === 'home') { lastNow = performance.now(); subAccum = 0; }
+                }
+            };
+
+            if (reduceQuery.addEventListener) {
+                reduceQuery.addEventListener('change', function (e) {
+                    reduced = e.matches;
+                    if (reduced) {
+                        setRunning(false);
+                        rig.rotation.set(0, 0, 0);
+                        planetRoot.position.copy(baseFramePos);
+                        update(elapsed, 0.016);
+                        renderFrame();
+                    } else {
+                        setRunning(true);
+                    }
+                });
+            }
+
+            // ---------------------------------------------------------------
+            // Boot
+            // ---------------------------------------------------------------
+            try {
+                resize(true);
+                update(elapsed, 0.016);
+                renderFrame();
+                body.classList.add('scene-ready');
+                setRunning(true);
+            } catch (err) {
+                console.error('[scene] init failed, using CSS backdrop.', err);
+                body.classList.add('scene-fallback');
+            }
+        })();
+    </script>
+
+    <!-- Outer Wilds inspired theme -->
+    <style id="ow-theme">
+        :root {
+            --bg: #010204;
+            --surface: rgba(15, 12, 10, 0.72);
+            --surface-hover: rgba(26, 20, 15, 0.9);
+            --primary: #ef7f36;
+            --primary-hover: #ffa25a;
+            --accent: #ef7f36;
+            --accent-2: #2bb6aa;
+            --accent-soft: rgba(239, 127, 54, 0.1);
+            --accent-glow: rgba(239, 127, 54, 0.32);
+            --ember: #ef7f36;
+            --ember-hot: #ffb15e;
+            --teal: #2bb6aa;
+            --teal-bright: #3fc9bd;
+            --paper: #f3e2c7;
+            --paper-dim: #cfbea6;
+            --text: #eadbc4;
+            --text-muted: #b3a18c;
+            --text-dim: #7f7061;
+            --border: rgba(240, 191, 132, 0.14);
+            --border-hover: rgba(240, 160, 90, 0.34);
+            --rule: rgba(240, 186, 130, 0.34);
+            --sans: 'Jost', 'Quicksand', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            --display: 'Righteous', 'Jost', 'Trebuchet MS', sans-serif;
+            --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+
+        html {
+            background: #010204;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #010204;
+            color: var(--text);
+            font-family: var(--sans);
+            font-weight: 400;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        body.tab-admin {
+            background: #070606;
+        }
+
+        ::selection {
+            background: var(--ember);
+            color: #090604;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(239, 127, 54, 0.35);
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--ember-hot);
+            outline-offset: 4px;
+        }
+
+        /* ---------- WebGL scene layer ---------- */
+        #space-scene {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0;
+            background:
+                radial-gradient(ellipse at 74% 42%, rgba(42, 62, 78, 0.22), transparent 48%),
+                radial-gradient(ellipse at 82% 86%, rgba(239, 127, 54, 0.12), transparent 44%),
+                #010204;
+            transition: opacity 1.4s ease, filter 0.6s ease;
+        }
+
+        body.scene-ready #space-scene {
+            opacity: 1;
+        }
+
+        body.scene-ready:not(.tab-home):not(.tab-admin):not(.tab-tracker) #space-scene {
+            opacity: 0.32;
+            filter: saturate(0.8) brightness(0.86);
+        }
+
+        body.tab-admin #space-scene,
+        body.tab-tracker #space-scene,
+        body.scene-fallback #space-scene {
+            opacity: 0 !important;
+        }
+
+        body.scene-fallback {
+            background:
+                radial-gradient(ellipse at 74% 46%, rgba(39, 59, 75, 0.2), transparent 48%),
+                radial-gradient(ellipse at 83% 87%, rgba(239, 127, 54, 0.16), transparent 42%),
+                #010204;
+        }
+
+        .scene-shade {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                linear-gradient(90deg, rgba(1, 2, 4, 0.78) 0%, rgba(1, 2, 4, 0.56) 24%, rgba(1, 2, 4, 0.16) 43%, rgba(1, 2, 4, 0) 58%),
+                radial-gradient(ellipse at 69% 47%, rgba(1, 2, 4, 0) 34%, rgba(1, 2, 4, 0.2) 66%, rgba(1, 2, 4, 0.72) 100%);
+            transition: background 0.5s ease, opacity 0.5s ease;
+        }
+
+        body:not(.tab-home) .scene-shade {
+            background:
+                linear-gradient(180deg, rgba(2, 3, 5, 0.68) 0%, rgba(2, 3, 5, 0.84) 52%, rgba(2, 3, 5, 0.94) 100%),
+                radial-gradient(ellipse at 74% 28%, rgba(130, 62, 22, 0.15), transparent 54%);
+        }
+
+        body.tab-admin .scene-shade,
+        body.tab-tracker .scene-shade {
+            display: none;
+        }
+
+        /* ---------- Top navigation (subpages) ---------- */
+        nav {
+            top: 0;
+            left: 0;
+            right: 0;
+            transform: none;
+            justify-content: flex-start;
+            gap: 2px;
+            padding: 15px clamp(18px, 3.4vw, 46px);
+            background: linear-gradient(180deg, rgba(2, 3, 5, 0.9) 0%, rgba(2, 3, 5, 0.62) 72%, rgba(2, 3, 5, 0) 100%);
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        body.tab-home nav {
+            display: none;
+        }
+
+        .nav-brand {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-right: auto;
+            padding: 0;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-family: var(--display);
+            font-size: 26px;
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            line-height: 1;
+            color: var(--ember);
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+
+        .nav-brand small {
+            font-family: var(--mono);
+            font-size: 9px;
+            font-weight: 400;
+            letter-spacing: 0.18em;
+            color: #8f7e6c;
+            text-transform: uppercase;
+        }
+
+        nav .nav-tab {
+            position: relative;
+            font-family: var(--display);
+            font-weight: 400;
+            font-size: 11px;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+            color: #b7a690;
+            padding: 10px 13px;
+            border-radius: 0;
+            border: 1px solid transparent;
+            background: transparent;
+        }
+
+        nav .nav-tab:hover {
+            color: var(--paper);
+            background: transparent;
+            border-color: transparent;
+        }
+
+        nav .nav-tab.active {
+            color: var(--ember-hot);
+            background: transparent;
+            border-color: transparent;
+            box-shadow: none;
+        }
+
+        nav .nav-tab.active::after {
+            content: "";
+            position: absolute;
+            left: 13px;
+            right: 13px;
+            bottom: 3px;
+            height: 2px;
+            background: var(--ember);
+            box-shadow: 0 0 12px rgba(239, 127, 54, 0.55);
+        }
+
+        nav .nav-sep {
+            width: 1px;
+            height: 18px;
+            background: rgba(240, 190, 130, 0.18);
+            margin: 0 10px;
+        }
+
+        nav .nav-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            color: #b7a690;
+            border: 1px solid rgba(240, 190, 130, 0.16);
+            font-size: 13px;
+        }
+
+        nav .nav-icon:hover {
+            color: var(--ember-hot);
+            border-color: rgba(239, 127, 54, 0.58);
+            background: rgba(239, 127, 54, 0.08);
+        }
+
+        .layout {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ---------- Home / main menu ---------- */
+        .hero-page {
+            min-height: 100vh;
+            min-height: 100svh;
+            height: auto;
+            justify-content: stretch;
+            overflow-x: clip;
+            overflow-y: visible;
+        }
+
+        .hero-inner {
+            flex: 1;
+            width: 100%;
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: clamp(26px, 4.6vh, 68px) clamp(26px, 6.4vw, 128px) clamp(40px, 5.4vh, 72px);
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-left {
+            width: min(38vw, 470px);
+            min-width: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .hero-left > * {
+            opacity: 0;
+            animation: owRise 0.9s cubic-bezier(0.2, 0.72, 0.2, 1) forwards;
+        }
+
+        .hero-left > .hero-overline { animation-delay: 0.08s; }
+        .hero-left > .hero-name { animation-delay: 0.18s; }
+        .hero-left > .hero-tagline { animation-delay: 0.28s; }
+        .hero-left > .hero-bio { animation-delay: 0.36s; }
+        .hero-left > .hero-rule:nth-of-type(1) { animation-delay: 0.42s; }
+        .hero-left > .hero-menu { animation-delay: 0.46s; }
+        .hero-left > .hero-rule:nth-of-type(2) { animation-delay: 0.54s; }
+        .hero-left > .hero-footer { animation-delay: 0.6s; }
+
+        @keyframes owRise {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-overline {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin: 0 0 clamp(6px, 1.1vh, 12px);
+            font-family: var(--sans);
+            font-weight: 600;
+            font-size: clamp(11px, 0.86vw, 13.5px);
+            letter-spacing: 0.34em;
+            text-transform: uppercase;
+            color: var(--ember);
+        }
+
+        .hero-overline::before {
+            content: "";
+            flex: 0 0 auto;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            border: 1px solid rgba(239, 127, 54, 0.9);
+            background: radial-gradient(circle, var(--ember) 0 1.5px, transparent 2px);
+            box-shadow: 0 0 10px rgba(239, 127, 54, 0.38);
+        }
+
+        .hero-name {
+            margin: 0 0 clamp(8px, 1.2vh, 16px) -0.02em;
+            font-family: var(--display);
+            font-size: clamp(96px, 10.2vw, 168px);
+            font-weight: 400;
+            line-height: 0.9;
+            letter-spacing: 0.02em;
+            color: var(--ember);
+            text-transform: uppercase;
+            text-shadow: 0 0 60px rgba(239, 111, 38, 0.24);
+        }
+
+        .hero-name span {
+            display: inline-block;
+            color: var(--ember);
+            background: none;
+            -webkit-background-clip: border-box;
+            background-clip: border-box;
+            -webkit-text-fill-color: var(--ember);
+            animation: none;
+        }
+
+        .hero-tagline {
+            display: flex;
+            align-items: baseline;
+            gap: 0.48em;
+            margin: 0 0 0 0.06em;
+            font-family: var(--sans);
+            font-weight: 500;
+            font-size: clamp(17px, 1.72vw, 27px);
+            line-height: 1.1;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--teal-bright);
+        }
+
+        .hero-tagline small {
+            position: relative;
+            top: -0.08em;
+            font-size: 0.46em;
+            font-weight: 600;
+            letter-spacing: 0.24em;
+            opacity: 0.92;
+        }
+
+        .hero-bio {
+            max-width: 420px;
+            margin: clamp(12px, 1.8vh, 18px) 0 0 0.08em;
+            font-size: clamp(13.5px, 0.94vw, 16px);
+            line-height: 1.65;
+            letter-spacing: 0.005em;
+            color: #cfbfaa;
+        }
+
+        .hero-rule {
+            width: 5px;
+            height: 5px;
+            margin: clamp(8px, 1.45vh, 15px) 0 clamp(8px, 1.45vh, 15px) 4px;
+            border-radius: 50%;
+            background: var(--ember);
+            box-shadow: 0 0 12px rgba(239, 127, 54, 0.5);
+            opacity: 0.8;
+            flex: 0 0 auto;
+        }
+
+        .hero-menu {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            width: fit-content;
+            max-width: 100%;
+            margin: 0 0 0 0.1em;
+        }
+
+        .menu-link {
+            position: relative;
+            display: grid;
+            grid-template-columns: 14px 1fr 14px;
+            align-items: center;
+            column-gap: clamp(9px, 0.85vw, 15px);
+            width: 100%;
+            padding: clamp(4px, 0.68vh, 8px) 0;
+            border: none;
+            background: transparent;
+            color: var(--ember);
+            font-family: var(--display);
+            font-weight: 400;
+            font-size: clamp(18px, 1.56vw, 25px);
+            line-height: 1.15;
+            letter-spacing: 0.055em;
+            text-transform: uppercase;
+            text-align: center;
+            text-decoration: none;
+            white-space: nowrap;
+            cursor: pointer;
+            text-shadow: 0 0 24px rgba(239, 127, 54, 0.1);
+            transition: color 0.2s ease, text-shadow 0.2s ease;
+        }
+
+        .menu-link::before,
+        .menu-link::after {
+            content: "";
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--paper);
+            justify-self: center;
+            opacity: 0;
+            transform: scale(0.4);
+            transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+            box-shadow: 0 0 12px rgba(255, 180, 100, 0.55);
+        }
+
+        .menu-link.is-featured::before,
+        .menu-link.is-featured::after,
+        .menu-link:hover::before,
+        .menu-link:hover::after,
+        .menu-link:focus-visible::before,
+        .menu-link:focus-visible::after {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .hero-menu:hover .menu-link.is-featured:not(:hover):not(:focus-visible)::before,
+        .hero-menu:hover .menu-link.is-featured:not(:hover):not(:focus-visible)::after {
+            opacity: 0;
+            transform: scale(0.4);
+        }
+
+        .menu-link:hover,
+        .menu-link:focus-visible {
+            color: #ffe2bd;
+            text-shadow: 0 0 28px rgba(255, 172, 94, 0.28);
+        }
+
+        .menu-link:focus-visible {
+            outline-offset: 1px;
+        }
+
+        .menu-link i {
+            margin-left: 0.45em;
+            font-size: 0.52em;
+            vertical-align: 0.12em;
+            opacity: 0.78;
+        }
+
+        .hero-footer {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-height: 38px;
+            margin-left: 0.1em;
+        }
+
+        .discord-wrap {
+            margin: 0;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .discord-card {
+            width: 100%;
+            min-width: 0;
+            max-width: none;
+            padding: 0;
+            gap: 11px;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+
+        .discord-card:hover {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .dc-avatar {
+            width: 34px;
+            height: 34px;
+        }
+
+        .dc-avatar img {
+            border: 1px solid rgba(240, 160, 90, 0.46);
+            background: #0c0b0a;
+        }
+
+        .dc-status {
+            width: 10px;
+            height: 10px;
+            bottom: -1px;
+            right: -1px;
+            border: 2px solid #050505;
+        }
+
+        .dc-name {
+            margin-bottom: 3px;
+            font-family: var(--sans);
+            font-weight: 600;
+            font-size: 11.5px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--paper);
+            gap: 5px;
+        }
+
+        .dc-name i {
+            color: var(--ember);
+        }
+
+        .dc-activity {
+            font-family: var(--sans);
+            font-size: 12px;
+            letter-spacing: 0.01em;
+            color: #a59582;
+        }
+
+        .dc-activity strong {
+            color: var(--teal-bright);
+            font-weight: 500;
+        }
+
+        .discord-card:hover .dc-name {
+            color: var(--ember-hot);
+        }
+
+        .hero-socials {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .hero-socials a {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(240, 190, 130, 0.16);
+            border-radius: 50%;
+            color: #b7a690;
+            font-size: 12px;
+            transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+        }
+
+        .hero-socials a:hover {
+            color: var(--ember-hot);
+            border-color: rgba(239, 127, 54, 0.6);
+            background: rgba(239, 127, 54, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .hero-version {
+            margin-left: auto;
+            font-family: var(--mono);
+            font-size: 9px;
+            letter-spacing: 0.1em;
+            color: #7e7061;
+            white-space: nowrap;
+        }
+
+        /* ---------- Subpages ---------- */
+        .page-inner {
+            max-width: 1120px;
+            padding: 118px 32px 66px;
+        }
+
+        .page-title {
+            margin-bottom: 10px;
+            font-family: var(--display);
+            font-size: clamp(38px, 4.4vw, 60px);
+            font-weight: 400;
+            line-height: 0.95;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            color: var(--paper);
+            text-shadow: 0 0 44px rgba(239, 127, 54, 0.16);
+        }
+
+        .page-subtitle {
+            margin-bottom: 28px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(240, 186, 130, 0.16);
+            font-family: var(--sans);
+            font-weight: 500;
+            font-size: 11.5px;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--teal-bright);
+        }
+
+        .about-layout {
+            grid-template-columns: 200px 1fr;
+            gap: 46px;
+        }
+
+        .about-avatar {
+            width: 190px;
+            height: 190px;
+            padding: 5px;
+            border-radius: 50%;
+            border: 1px solid rgba(239, 127, 54, 0.46);
+            background: linear-gradient(145deg, rgba(239, 127, 54, 0.16), rgba(43, 182, 170, 0.08));
+            box-shadow: 0 0 52px rgba(239, 120, 45, 0.14);
+            filter: sepia(0.85) saturate(1.55) hue-rotate(-18deg) brightness(1.05) contrast(1.03);
+        }
+
+        .about-content h3 {
+            margin-bottom: 14px;
+            font-family: var(--display);
+            font-size: clamp(22px, 2.05vw, 30px);
+            font-weight: 400;
+            line-height: 1.18;
+            letter-spacing: 0.015em;
+            color: var(--ember-hot);
+        }
+
+        .about-content p {
+            max-width: 64ch;
+            margin-bottom: 13px;
+            font-size: 15.5px;
+            line-height: 1.72;
+            letter-spacing: 0.005em;
+            color: #cdbda8;
+        }
+
+        .stat-row {
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .stat-box {
+            min-width: 112px;
+            padding: 16px 16px 14px;
+            border-radius: 2px;
+            border: 1px solid var(--border);
+            border-top: 2px solid rgba(239, 127, 54, 0.58);
+            background: linear-gradient(180deg, rgba(22, 17, 13, 0.78), rgba(9, 8, 7, 0.88));
+            text-align: left;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .stat-box:hover {
+            border-color: var(--border-hover);
+            border-top-color: var(--ember);
+            background: linear-gradient(180deg, rgba(28, 21, 15, 0.86), rgba(10, 9, 8, 0.92));
+            transform: translateY(-2px);
+        }
+
+        .stat-box .num {
+            font-family: var(--display);
+            font-size: clamp(18px, 2.0vw, 27px);
+            font-weight: 400;
+            line-height: 1.08;
+            letter-spacing: 0.01em;
+            color: var(--ember-hot);
+        }
+
+        .stat-box .label {
+            margin-top: 4px;
+            font-family: var(--mono);
+            font-size: 9.5px;
+            letter-spacing: 0.16em;
+            color: #a89682;
+        }
+
+        .skills-section {
+            margin-top: 44px;
+        }
+
+        .skills-section h4 {
+            margin-bottom: 14px;
+            font-family: var(--sans);
+            font-weight: 600;
+            font-size: 11px;
+            letter-spacing: 0.26em;
+            text-transform: uppercase;
+            color: var(--teal-bright);
+        }
+
+        .skills-grid {
+            gap: 8px;
+        }
+
+        .skill-chip {
+            padding: 9px 13px;
+            border-radius: 2px;
+            border: 1px solid var(--border);
+            background: rgba(13, 11, 9, 0.7);
+            color: #d9c9b3;
+            font-size: 13px;
+            font-family: var(--sans);
+            letter-spacing: 0.015em;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .skill-chip:hover {
+            border-color: var(--border-hover);
+            background: rgba(29, 22, 16, 0.84);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+        }
+
+        .skill-chip i {
+            font-size: 13px;
+        }
+
+        .skill-chip:nth-child(odd) i { color: var(--ember) !important; }
+        .skill-chip:nth-child(even) i { color: var(--teal-bright) !important; }
+
+        .projects-grid {
+            gap: 16px;
+        }
+
+        .project-card {
+            border-radius: 2px;
+            border: 1px solid var(--border);
+            background: linear-gradient(155deg, rgba(22, 18, 14, 0.86), rgba(9, 8, 7, 0.92));
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .project-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 18px 46px rgba(0, 0, 0, 0.46), 0 0 30px rgba(239, 127, 54, 0.07);
+        }
+
+        .project-card::before {
+            height: 2px;
+            background: linear-gradient(90deg, var(--ember), var(--teal-bright));
+            opacity: 0.26;
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        .project-card-body {
+            padding: 22px 22px 20px;
+        }
+
+        .project-card-top {
+            margin-bottom: 12px;
+        }
+
+        .project-card-top .folder {
+            font-size: 19px;
+            color: var(--ember);
+            opacity: 0.88;
+        }
+
+        .project-card-top a {
+            color: #8f7e6c;
+            font-size: 12px;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .project-card-top a:hover {
+            color: var(--teal-bright);
+        }
+
+        .project-card h3 {
+            margin-bottom: 8px;
+            font-family: var(--display);
+            font-size: 21px;
+            font-weight: 400;
+            line-height: 1.16;
+            letter-spacing: 0.015em;
+            color: var(--paper);
+        }
+
+        .project-card .desc {
+            margin-bottom: 17px;
+            font-size: 14px;
+            line-height: 1.62;
+            letter-spacing: 0.005em;
+            color: #bfae99;
+        }
+
+        .project-lang {
+            font-family: var(--mono);
+            font-size: 10.5px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #b3a18d;
+        }
+
+        .topic {
+            padding: 3px 7px;
+            border-radius: 2px;
+            border: 1px solid rgba(43, 182, 170, 0.22);
+            background: rgba(43, 182, 170, 0.06);
+            font-family: var(--mono);
+            font-size: 9.5px;
+            letter-spacing: 0.05em;
+            color: var(--teal-bright);
+        }
+
+        .projects-loading {
+            font-family: var(--mono);
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #a89682;
+        }
+
+        .spinner {
+            border-color: rgba(240, 190, 130, 0.16);
+            border-top-color: var(--ember);
+        }
+
+        .contact-layout {
+            gap: 16px;
+        }
+
+        .contact-card {
+            padding: 28px;
+            border-radius: 2px;
+            border: 1px solid var(--border);
+            background: linear-gradient(155deg, rgba(22, 18, 14, 0.86), rgba(9, 8, 7, 0.92));
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .contact-card:hover {
+            border-color: var(--border-hover);
+        }
+
+        .contact-card h3 {
+            margin-bottom: 15px;
+            font-family: var(--display);
+            font-size: 22px;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+            color: var(--paper);
+        }
+
+        .contact-link {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(240, 186, 130, 0.14);
+        }
+
+        .contact-link:hover {
+            padding-left: 8px;
+        }
+
+        .cl-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 2px;
+            border: 1px solid rgba(239, 127, 54, 0.25);
+            background: rgba(239, 127, 54, 0.07);
+            color: var(--ember);
+        }
+
+        .contact-link:nth-child(odd) .cl-icon {
+            border-color: rgba(43, 182, 170, 0.28);
+            background: rgba(43, 182, 170, 0.06);
+            color: var(--teal-bright);
+        }
+
+        .contact-link:hover .cl-icon {
+            border-color: rgba(239, 127, 54, 0.62);
+            box-shadow: 0 0 18px rgba(239, 127, 54, 0.16);
+        }
+
+        .cl-text strong {
+            font-family: var(--sans);
+            font-weight: 600;
+            font-size: 12px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--paper);
+        }
+
+        .cl-text span {
+            font-family: var(--mono);
+            font-size: 10.5px;
+            color: #a89682;
+        }
+
+        .tracker-frame {
+            border-radius: 0;
+            background: #050508;
+        }
+
+        /* ---------- Global footer, counter, audio, pet ---------- */
+        #site-pet {
+            z-index: 95;
+        }
+
+        footer {
+            margin-top: 0;
+            padding: 24px 20px 32px;
+            border-top: 1px solid rgba(240, 186, 130, 0.13);
+            background: linear-gradient(180deg, rgba(1, 2, 4, 0), rgba(1, 2, 4, 0.55));
+        }
+
+        .footer-project-links {
+            gap: 22px;
+            margin-bottom: 9px;
+        }
+
+        .footer-project-links a {
+            font-family: var(--sans);
+            font-weight: 500;
+            font-size: 10.5px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #b8a791;
+        }
+
+        .footer-project-links a:hover {
+            color: var(--ember-hot);
+        }
+
+        footer p {
+            font-family: var(--mono);
+            font-size: 10.5px;
+            color: #7f7061;
+        }
+
+        body.tab-home footer.global-footer {
+            display: none;
+        }
+
+        .visitor-counter {
+            left: 50%;
+            bottom: 16px;
+            transform: translateX(-50%);
+            gap: 6px;
+            padding: 6px 10px;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            color: rgba(217, 201, 178, 0.52);
+            font-family: var(--mono);
+            font-size: 10px;
+            font-weight: 400;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            z-index: 90;
+        }
+
+        .visitor-counter:hover {
+            color: rgba(243, 226, 199, 0.88);
+            border-color: transparent;
+            transform: translateX(-50%) translateY(-2px);
+        }
+
+        .visitor-counter::before {
+            content: "TRAVELERS";
+            font-family: var(--mono);
+            font-size: 9px;
+            letter-spacing: 0.18em;
+            color: rgba(240, 200, 160, 0.55);
+        }
+
+        .visitor-counter i {
+            color: var(--ember);
+            font-size: 10px;
+        }
+
+        body.tab-admin .visitor-counter,
+        body.tab-tracker .visitor-counter {
+            display: none;
+        }
+
+        #audio-widget {
+            right: 24px;
+            bottom: 20px;
+            width: auto;
+            height: 34px;
+            border-radius: 0;
+            border: none;
+            background: transparent;
+            box-shadow: none;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            overflow: visible;
+            transition: none;
+        }
+
+        #audio-widget::before {
+            content: "CAMPFIRE RADIO";
+            margin-right: 9px;
+            font-family: var(--mono);
+            font-size: 9px;
+            letter-spacing: 0.18em;
+            color: rgba(240, 200, 160, 0.55);
+            white-space: nowrap;
+        }
+
+        #audio-widget:hover {
+            width: auto;
+            border-color: transparent;
+            transform: none;
+        }
+
+        #mute-btn {
+            width: 32px;
+            height: 32px;
+            min-width: 32px;
+            border: 1px solid rgba(240, 190, 130, 0.24);
+            border-radius: 50%;
+            background: rgba(5, 5, 5, 0.52);
+            color: var(--ember);
+            transition: color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        #mute-btn:hover {
+            color: var(--ember-hot);
+            border-color: rgba(239, 127, 54, 0.7);
+            box-shadow: 0 0 20px rgba(239, 127, 54, 0.22);
+        }
+
+        #mute-btn i {
+            font-size: 13px;
+        }
+
+        #audio-widget .volume-slider-container {
+            width: 0;
+            padding-right: 0;
+            opacity: 0;
+            transition: width 0.3s ease, opacity 0.2s ease;
+        }
+
+        #audio-widget:hover .volume-slider-container {
+            width: 76px;
+            padding-right: 0;
+            opacity: 1;
+            pointer-events: auto;
+            transition-delay: 0.06s;
+        }
+
+        #volume-slider {
+            background: rgba(240, 190, 130, 0.26);
+        }
+
+        #volume-slider::-webkit-slider-thumb {
+            background: var(--ember);
+        }
+
+        #site-pet .pet-bubble {
+            background: rgba(12, 9, 7, 0.95);
+            border: 1px solid rgba(239, 127, 54, 0.36);
+            border-radius: 2px;
+            color: var(--paper);
+            font-family: var(--mono);
+            font-size: 10px;
+            letter-spacing: 0.02em;
+            box-shadow: 0 4px 22px rgba(0, 0, 0, 0.5), 0 0 18px rgba(239, 127, 54, 0.08);
+        }
+
+        #site-pet .pet-bubble::after {
+            border-top-color: rgba(12, 9, 7, 0.95);
+        }
+
+        #site-pet .pet-shadow {
+            background: radial-gradient(ellipse, rgba(0, 0, 0, 0.55) 0%, transparent 70%);
+        }
+
+        body.tab-admin #site-pet {
+            display: none;
+        }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 900px) {
+            .scene-shade {
+                background:
+                    linear-gradient(180deg, rgba(1, 2, 4, 0.82) 0%, rgba(1, 2, 4, 0.64) 46%, rgba(1, 2, 4, 0.18) 68%, rgba(1, 2, 4, 0.38) 100%);
+            }
+
+            .hero-inner {
+                align-items: flex-start;
+                padding: clamp(34px, 6.6vh, 64px) 24px 110px;
+            }
+
+            .hero-left {
+                width: 100%;
+                min-width: 0;
+                max-width: 520px;
+                justify-content: flex-start;
+            }
+
+            .hero-overline {
+                margin-bottom: 8px;
+                font-size: 11px;
+                letter-spacing: 0.3em;
+            }
+
+            .hero-name {
+                margin-bottom: 8px;
+                font-size: clamp(80px, 19.5vw, 136px);
+            }
+
+            .hero-tagline {
+                font-size: clamp(16px, 4.1vw, 26px);
+                letter-spacing: 0.2em;
+            }
+
+            .hero-bio {
+                max-width: 440px;
+                margin-top: 13px;
+                font-size: 14px;
+                line-height: 1.62;
+            }
+
+            .hero-rule {
+                margin-top: 12px;
+                margin-bottom: 12px;
+            }
+
+            .menu-link {
+                font-size: clamp(17px, 4.6vw, 24px);
+                padding: 5px 0;
+            }
+
+            .hero-footer {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 820px) {
+            nav {
+                padding: 9px 8px 6px;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 0 1px;
+                background: rgba(2, 3, 5, 0.84);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-brand {
+                display: none;
+            }
+
+            nav .nav-tab {
+                padding: 8px 9px;
+                font-size: 10px;
+                letter-spacing: 0.08em;
+            }
+
+            nav .nav-tab.active::after {
+                left: 9px;
+                right: 9px;
+                bottom: 2px;
+            }
+
+            nav .nav-sep,
+            nav .nav-icon {
+                display: none;
+            }
+
+            .page-inner {
+                padding: 94px 20px 54px;
+            }
+
+            .about-layout {
+                grid-template-columns: 1fr;
+                gap: 22px;
+                justify-items: start;
+                text-align: left;
+            }
+
+            .about-avatar {
+                width: 132px;
+                height: 132px;
+            }
+
+            .about-content p {
+                font-size: 15px;
+            }
+
+            .projects-grid,
+            .contact-layout {
+                grid-template-columns: 1fr;
+            }
+
+            footer {
+                padding-bottom: 58px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero-inner {
+                padding: clamp(28px, 5.4vh, 52px) 22px 104px;
+            }
+
+            .hero-bio {
+                max-width: 35ch;
+            }
+
+            .hero-version {
+                display: none;
+            }
+
+            .hero-footer {
+                gap: 8px 12px;
+            }
+
+            .discord-wrap {
+                flex-basis: 100%;
+            }
+
+            .visitor-counter {
+                display: none;
+            }
+
+            .contact-card {
+                padding: 22px;
+            }
+
+            .project-card-body {
+                padding: 20px 18px 18px;
+            }
+
+            .stat-row {
+                gap: 8px;
+            }
+
+            .stat-box {
+                flex: 1 1 30%;
+                min-width: 96px;
+                padding: 13px 10px;
+            }
+
+            .stat-box .num {
+                font-size: clamp(15px, 4.3vw, 27px);
+                letter-spacing: -0.01em;
+            }
+        }
+
+        @media (max-width: 700px) {
+            #site-pet {
+                display: none;
+            }
+
+            #audio-widget::before {
+                display: none;
+            }
+
+            #audio-widget {
+                right: 14px;
+                bottom: 14px;
+            }
+        }
+
+        @media (max-height: 800px) and (min-width: 901px) {
+            .hero-name {
+                font-size: clamp(84px, 9.2vw, 140px);
+            }
+
+            .hero-tagline {
+                font-size: clamp(16px, 1.6vw, 25px);
+            }
+
+            .hero-bio {
+                margin-top: 11px;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+
+            .hero-rule {
+                margin-top: 8px;
+                margin-bottom: 8px;
+            }
+
+            .menu-link {
+                padding: 4px 0;
+                font-size: clamp(17px, 1.38vw, 22px);
+            }
+
+            .hero-footer {
+                min-height: 34px;
+            }
+
+            .dc-avatar {
+                width: 30px;
+                height: 30px;
+            }
+        }
+
+        @media (max-height: 680px) and (max-width: 900px) {
+            .hero-bio {
+                display: none;
+            }
+
+            .hero-inner {
+                padding-top: 20px;
+                padding-bottom: 62px;
+            }
+
+            .hero-overline {
+                margin-bottom: 4px;
+                font-size: 10px;
+            }
+
+            .hero-name {
+                margin-bottom: 2px;
+                font-size: clamp(54px, 17vh, 104px);
+            }
+
+            .hero-tagline {
+                font-size: clamp(15px, 4.1vh, 22px);
+            }
+
+            .menu-link {
+                padding: 2px 0;
+                font-size: clamp(14px, 4.2vh, 20px);
+            }
+
+            .hero-rule {
+                margin-top: 8px;
+                margin-bottom: 8px;
+            }
+
+            #site-pet {
+                display: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .hero-left > * {
+                opacity: 1;
+                animation: none;
+            }
+
+            #space-scene,
+            .menu-link::before,
+            .menu-link::after,
+            .hero-socials a {
+                transition: none;
+            }
+        }
+    </style>
 </body>
 
 </html>
